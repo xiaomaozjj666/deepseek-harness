@@ -1087,15 +1087,22 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
 })
 
 describe('bubblewrap preparation script', () => {
-  it('pins bubblewrap to a recorded Launchpad build and excludes Ubuntu pool downloads', () => {
+  it('pins bubblewrap to a recorded Launchpad build with a hash-checked pool fallback', () => {
     const script = readFileSync(resolve(root, 'scripts/prepare-ci-bubblewrap.sh'), 'utf8')
-    const url = /^readonly BUBBLEWRAP_URL="([^"]+)"$/mu.exec(script)?.[1]
+    const urls = [...script.matchAll(/^ {2}"(https?:\/\/[^"]+)"$/gmu)].map(match => match[1])
 
-    expect(url).toMatch(
+    // The recorded Launchpad build is the primary source and stays addressable
+    // after Ubuntu prunes its live package pool.
+    expect(urls[0]).toMatch(
       /^https:\/\/launchpad\.net\/ubuntu\/\+source\/bubblewrap\/[^/]+\/\+build\/\d+\/\+files\/bubblewrap_[^/]+_amd64\.deb$/u,
     )
-    // Ubuntu removes superseded versions from its live package pool.
-    expect(script).not.toMatch(/https?:\/\/[^/'"\s]+\/ubuntu(?:-ports)?\/pool\//u)
+    // The archive pool serves the same signed payload and only acts as a
+    // fallback: on 2026-12-09 Launchpad answered 502/503 through every retry.
+    expect(urls[1]).toMatch(
+      /^http:\/\/archive\.ubuntu\.com\/ubuntu\/pool\/main\/b\/bubblewrap\/bubblewrap_[^/]+_amd64\.deb$/u,
+    )
+    expect(urls[0]?.split('/').pop()).toBe(urls[1]?.split('/').pop())
+    expect(script).toMatch(/sha256sum --check/u)
   })
 })
 
