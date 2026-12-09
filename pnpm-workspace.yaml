@@ -39,6 +39,10 @@ overrides:
   # 3.5.1 clears both dompurify advisories; mermaid (^3.3.3) and the document
   # preview panel (^3.4.17) already admit it.
   dompurify: '3.5.1'
+  # ws 8.x minor with the two socket-fix advisories; all parents declare ^8.
+  ws: '8.23.0'
+  # selfsigned declares node-forge ^1; 1.4.4 is the first patched release.
+  node-forge: '1.4.4'
   body-parser: '2.4.0'
   # Both direct parents (@modelcontextprotocol/node 2.1.2 and the SDK 1.32.2)
   # already admit the 2.x server transport; 1.19.17 is the last vulnerable 1.x.
