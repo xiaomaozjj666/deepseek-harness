@@ -105,6 +105,20 @@ class Target {
   }
 
   /**
+   * The spec handed to pkg. macOS x64 pins the last node patch whose darwin
+   * binary survives the macOS 15 Intel runners: the v24.24.0 executable aborts
+   * in dyld with "unsupported thread-local, larger than 4GB" (CI master
+   * reproduced it twice on 2026-12-09, while the 11-15 build on v24.22.3 was
+   * green). pkg resolves a three-part version exactly, so this is a hard pin.
+   * Drop the mapping once Node ships a 24.x whose darwin-x64 SEA binary runs.
+   */
+  get pkgSpec(): string {
+    return this.platform === 'macos' && this.arch === 'x64' && this.nodeRange === 'node24'
+      ? 'node24.22.3-macos-x64'
+      : this.spec
+  }
+
+  /**
    * Parse one target spec, rejecting malformed triples and unsupported platform or architecture.
    * @param spec - the raw triple, e.g. `node24-linux-x64`.
    * @returns the parsed target.
@@ -415,7 +429,7 @@ class SingleExeBuild {
     await this.prepareNativePty(target)
     const platform = target.platform === 'macos' ? 'darwin' : target.platform === 'win' ? 'win32' : target.platform
     if (!this.cli.dryRun) await mkdir(this.outDir, { recursive: true })
-    await this.runPnpm(`pkg ${target.spec}`, [
+    await this.runPnpm(`pkg ${target.pkgSpec}`, [
       'exec',
       'pkg',
       this.staging,
@@ -423,7 +437,7 @@ class SingleExeBuild {
       '--compress',
       this.cli.compress,
       '--targets',
-      target.spec,
+      target.pkgSpec,
       '--output',
       product,
     ])
