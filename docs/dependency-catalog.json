@@ -1,9 +1,9 @@
 {
   "package": "@deepseek-ai/dsh",
-  "version": "0.2.2-rc.1",
+  "version": "0.2.2-rc.5",
   "requested": "@deepseek-ai/dsh@latest",
   "resolution": {
-    "capturedAt": "2026-11-10T17:30:12.706Z",
+    "capturedAt": "2026-12-09T15:40:54.924Z",
     "npm": "11.19.1",
     "node": "24.22.1",
     "platform": "win32",
@@ -50,7 +50,7 @@
     },
     {
       "name": "@aws-sdk/core",
-      "version": "3.980.2",
+      "version": "3.981.3",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/core",
@@ -62,7 +62,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-env",
-      "version": "3.972.83",
+      "version": "3.972.87",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-env",
@@ -74,7 +74,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-http",
-      "version": "3.972.85",
+      "version": "3.972.90",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-http",
@@ -86,7 +86,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-ini",
-      "version": "3.973.28",
+      "version": "3.973.34",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-ini",
@@ -98,7 +98,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-login",
-      "version": "3.972.90",
+      "version": "3.972.95",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-login",
@@ -110,7 +110,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-node",
-      "version": "3.972.95",
+      "version": "3.972.82",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-node",
@@ -122,7 +122,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-process",
-      "version": "3.972.83",
+      "version": "3.972.87",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-process",
@@ -134,7 +134,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-sso",
-      "version": "3.973.27",
+      "version": "3.973.31",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-sso",
@@ -146,7 +146,7 @@
     },
     {
       "name": "@aws-sdk/credential-provider-web-identity",
-      "version": "3.972.89",
+      "version": "3.972.93",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-web-identity",
@@ -158,7 +158,7 @@
     },
     {
       "name": "@aws-sdk/eventstream-handler-node",
-      "version": "3.972.41",
+      "version": "3.972.44",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/eventstream-handler-node",
@@ -170,7 +170,7 @@
     },
     {
       "name": "@aws-sdk/middleware-eventstream",
-      "version": "3.972.37",
+      "version": "3.972.40",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/middleware-eventstream",
@@ -182,7 +182,7 @@
     },
     {
       "name": "@aws-sdk/middleware-websocket",
-      "version": "3.972.65",
+      "version": "3.972.69",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/middleware-websocket",
@@ -194,7 +194,7 @@
     },
     {
       "name": "@aws-sdk/nested-clients",
-      "version": "3.998.2",
+      "version": "3.998.6",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/nested-clients",
@@ -206,7 +206,7 @@
     },
     {
       "name": "@aws-sdk/signature-v4-multi-region",
-      "version": "3.996.52",
+      "version": "3.996.53",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/signature-v4-multi-region",
@@ -230,7 +230,7 @@
     },
     {
       "name": "@aws-sdk/token-providers",
-      "version": "3.1165.0",
+      "version": "3.1185.0",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/credential-provider-sso/node_modules/@aws-sdk/token-providers",
@@ -242,7 +242,7 @@
     },
     {
       "name": "@aws-sdk/types",
-      "version": "3.975.1",
+      "version": "3.975.2",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/types",
@@ -254,7 +254,7 @@
     },
     {
       "name": "@aws-sdk/xml-builder",
-      "version": "3.972.43",
+      "version": "3.972.44",
       "installations": [
         {
           "location": "node_modules/@aws-sdk/xml-builder",
@@ -278,7 +278,7 @@
     },
     {
       "name": "@babel/code-frame",
-      "version": "7.29.7",
+      "version": "7.29.17",
       "installations": [
         {
           "location": "node_modules/@babel/code-frame",
@@ -290,7 +290,7 @@
     },
     {
       "name": "@babel/helper-validator-identifier",
-      "version": "7.29.7",
+      "version": "7.29.17",
       "installations": [
         {
           "location": "node_modules/@babel/helper-validator-identifier",
@@ -302,7 +302,7 @@
     },
     {
       "name": "@babel/runtime",
-      "version": "7.29.13",
+      "version": "7.29.17",
       "installations": [
         {
           "location": "node_modules/@babel/runtime",
@@ -386,7 +386,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-acp",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-acp",
@@ -398,7 +398,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-acp-app",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-acp-app",
@@ -410,7 +410,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-action-cards",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-action-cards",
@@ -422,7 +422,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent",
@@ -434,7 +434,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent-default-model",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-default-model",
@@ -446,7 +446,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent-instructions",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-instructions",
@@ -458,7 +458,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent-loop",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-loop",
@@ -470,7 +470,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent-preset",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-preset",
@@ -482,7 +482,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-agent-preset-registry",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-preset-registry",
@@ -493,8 +493,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-agent-team",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-agent-team",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-agent-tool-presentation",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-agent-tool-presentation",
@@ -506,7 +518,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-anonymous-user-id",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-anonymous-user-id",
@@ -517,20 +529,8 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-api-account-controller",
-      "version": "0.2.2-rc.1",
-      "installations": [
-        {
-          "location": "node_modules/@deepseek-ai/dsh-api-account-controller",
-          "direct": false,
-          "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
       "name": "@deepseek-ai/dsh-api-gateway",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-gateway",
@@ -542,7 +542,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-job-controller",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-job-controller",
@@ -554,7 +554,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-remote-access",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-remote-access",
@@ -566,7 +566,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-remotes",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-remotes",
@@ -578,7 +578,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-session-controller",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-session-controller",
@@ -590,7 +590,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-settings-controller",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-settings-controller",
@@ -602,7 +602,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-terminal-controller",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-terminal-controller",
@@ -614,7 +614,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-workspace-controller",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-workspace-controller",
@@ -626,7 +626,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-api-workspace-files",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-api-workspace-files",
@@ -638,7 +638,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-app-boot",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-app-boot",
@@ -650,7 +650,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-atomic-write",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-atomic-write",
@@ -662,7 +662,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-attachment",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-attachment",
@@ -674,7 +674,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-attachment-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-attachment-local",
@@ -686,7 +686,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-authorization",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-authorization",
@@ -698,7 +698,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-base",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-base",
@@ -710,7 +710,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-bash-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-bash-local",
@@ -722,7 +722,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-bash-sandbox",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-bash-sandbox",
@@ -734,7 +734,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-brand",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-brand",
@@ -746,7 +746,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-chunked-list",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-chunked-list",
@@ -758,7 +758,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-connection",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-connection",
@@ -770,7 +770,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-file-upload",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-file-upload",
@@ -782,7 +782,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-hmr",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-hmr",
@@ -794,7 +794,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-locale",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-locale",
@@ -806,7 +806,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-modules",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-modules",
@@ -818,7 +818,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-product-analytics",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-product-analytics",
@@ -830,7 +830,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-resources",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-resources",
@@ -842,7 +842,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-shortcuts",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-shortcuts",
@@ -853,8 +853,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-client-ui-account-notifications",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-client-ui-account-notifications",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-client-ui-action-cards",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-action-cards",
@@ -866,7 +878,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-agent-preset",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-agent-preset",
@@ -877,8 +889,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-client-ui-agent-team",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-client-ui-agent-team",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-client-ui-approval",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-approval",
@@ -890,7 +914,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-attachment",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-attachment",
@@ -902,7 +926,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-brand-official",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-brand-official",
@@ -914,7 +938,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-chat",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-chat",
@@ -926,7 +950,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-commands",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-commands",
@@ -938,7 +962,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-context-menu",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-context-menu",
@@ -950,7 +974,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-conversation",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-conversation",
@@ -962,7 +986,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-cordis",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-cordis",
@@ -974,7 +998,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-creation-recommendations",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-creation-recommendations",
@@ -986,7 +1010,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-deliverables",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-deliverables",
@@ -998,7 +1022,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-directory-picker-browse",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-directory-picker-browse",
@@ -1010,7 +1034,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-directory-picker-native",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-directory-picker-native",
@@ -1022,7 +1046,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-entry-customization",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-entry-customization",
@@ -1034,7 +1058,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-file-actions",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-file-actions",
@@ -1046,7 +1070,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-file-drag",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-file-drag",
@@ -1058,7 +1082,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-goal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-goal",
@@ -1070,7 +1094,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-input-trigger",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-input-trigger",
@@ -1082,7 +1106,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-jobs",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-jobs",
@@ -1094,7 +1118,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-layout",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-layout",
@@ -1106,7 +1130,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-message-feedback",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-message-feedback",
@@ -1118,7 +1142,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-model-selection",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-model-selection",
@@ -1130,7 +1154,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-open-in-app",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-open-in-app",
@@ -1142,7 +1166,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-permission-presets",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-permission-presets",
@@ -1154,7 +1178,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-plan",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-plan",
@@ -1166,7 +1190,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-plugin-manager",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-plugin-manager",
@@ -1178,7 +1202,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-plugin-market",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-plugin-market",
@@ -1190,7 +1214,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-plugin-recommendations",
@@ -1202,7 +1226,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-reference",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-reference",
@@ -1214,7 +1238,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-renderer",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-renderer",
@@ -1226,7 +1250,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-schedule",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-schedule",
@@ -1238,7 +1262,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-secret-mask",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-secret-mask",
@@ -1250,7 +1274,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-session",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-session",
@@ -1262,7 +1286,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings",
@@ -1274,7 +1298,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-account",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-account",
@@ -1286,7 +1310,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-agent-loop",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-agent-loop",
@@ -1298,7 +1322,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-general",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-general",
@@ -1310,7 +1334,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-models",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-models",
@@ -1322,7 +1346,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-plugin-inventory",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-plugin-inventory",
@@ -1334,7 +1358,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-plugins",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-plugins",
@@ -1346,7 +1370,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-session-log",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-session-log",
@@ -1358,7 +1382,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-shell",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-shell",
@@ -1370,7 +1394,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-subagent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-subagent",
@@ -1382,7 +1406,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-settings-web-search",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-settings-web-search",
@@ -1394,7 +1418,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-shortcuts",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-shortcuts",
@@ -1406,7 +1430,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar",
@@ -1418,7 +1442,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar-browser",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar-browser",
@@ -1430,7 +1454,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
@@ -1442,7 +1466,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar-files",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar-files",
@@ -1454,7 +1478,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar-right",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar-right",
@@ -1466,7 +1490,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-sidebar-terminal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-sidebar-terminal",
@@ -1478,7 +1502,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-skill",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-skill",
@@ -1490,7 +1514,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-subagent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-subagent",
@@ -1502,7 +1526,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-theme",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-theme",
@@ -1514,7 +1538,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-tool",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-tool",
@@ -1526,7 +1550,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-trajectory",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-trajectory",
@@ -1538,7 +1562,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-user-questions",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-user-questions",
@@ -1550,7 +1574,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-workflow-run",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-workflow-run",
@@ -1562,7 +1586,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-client-ui-workspace",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-client-ui-workspace",
@@ -1574,7 +1598,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-cmdline",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-cmdline",
@@ -1586,7 +1610,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-command-compact",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-command-compact",
@@ -1598,7 +1622,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-command-feedback",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-command-feedback",
@@ -1610,7 +1634,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-command-goal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-command-goal",
@@ -1622,7 +1646,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-commands",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-commands",
@@ -1634,7 +1658,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-compaction",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-compaction",
@@ -1646,7 +1670,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-compaction-basic",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-compaction-basic",
@@ -1658,7 +1682,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-compaction-image-offload",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-compaction-image-offload",
@@ -1670,7 +1694,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-compaction-tool-result-pruner",
@@ -1681,8 +1705,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-computer-use",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-computer-use",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-config-editor",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-config-editor",
@@ -1694,7 +1730,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-cordis-client-runner",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-cordis-client-runner",
@@ -1706,7 +1742,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-cordis-host-runner",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-cordis-host-runner",
@@ -1718,7 +1754,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-creation-recommendations",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-creation-recommendations",
@@ -1730,7 +1766,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-credentials",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-credentials",
@@ -1742,7 +1778,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-credentials-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-credentials-local",
@@ -1753,23 +1789,11 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-deepseek-account",
-      "version": "0.2.2-rc.1",
+      "name": "@deepseek-ai/dsh-cua",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
-          "location": "node_modules/@deepseek-ai/dsh-deepseek-account",
-          "direct": false,
-          "optional": false,
-          "peer": true
-        }
-      ]
-    },
-    {
-      "name": "@deepseek-ai/dsh-deepseek-account-platform",
-      "version": "0.2.2-rc.1",
-      "installations": [
-        {
-          "location": "node_modules/@deepseek-ai/dsh-deepseek-account-platform",
+          "location": "node_modules/@deepseek-ai/dsh-cua",
           "direct": false,
           "optional": false,
           "peer": false
@@ -1777,8 +1801,44 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-cua-bundle",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-cua-bundle",
+          "direct": true,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-account",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-deepseek-account",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-chat-import",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-deepseek-chat-import",
+          "direct": true,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-deepseek-llm-api-extensions",
@@ -1790,7 +1850,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-deliverable-file-references",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-deliverable-file-references",
@@ -1802,7 +1862,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-deque",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-deque",
@@ -1813,32 +1873,20 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-experimental-agent-team",
-      "version": "0.2.2-rc.1",
+      "name": "@deepseek-ai/dsh-error",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
-          "location": "node_modules/@deepseek-ai/dsh-experimental-agent-team",
+          "location": "node_modules/@deepseek-ai/dsh-error",
           "direct": false,
           "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
-      "name": "@deepseek-ai/dsh-experimental-agent-team-profile",
-      "version": "0.2.2-rc.1",
-      "installations": [
-        {
-          "location": "node_modules/@deepseek-ai/dsh-experimental-agent-team-profile",
-          "direct": true,
-          "optional": false,
-          "peer": false
+          "peer": true
         }
       ]
     },
     {
       "name": "@deepseek-ai/dsh-experimental-api-speech-to-text",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-api-speech-to-text",
@@ -1850,7 +1898,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-auto-review",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-auto-review",
@@ -1862,7 +1910,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-badge-skill-bundle",
@@ -1873,20 +1921,8 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-experimental-client-ui-agent-team",
-      "version": "0.2.2-rc.1",
-      "installations": [
-        {
-          "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-agent-team",
-          "direct": false,
-          "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
       "name": "@deepseek-ai/dsh-experimental-client-ui-cot-translation",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-cot-translation",
@@ -1898,7 +1934,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-client-ui-forge",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-forge",
@@ -1910,7 +1946,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-client-ui-stats",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-stats",
@@ -1922,7 +1958,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-client-ui-voice-input",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-voice-input",
@@ -1934,7 +1970,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-cot-translation-bundle",
@@ -1945,8 +1981,23 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-experimental-cua-macos",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-cua-macos",
+          "direct": false,
+          "optional": true,
+          "peer": false,
+          "os": [
+            "darwin"
+          ]
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-experimental-forge",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-forge",
@@ -1958,7 +2009,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-forge-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-forge-bundle",
@@ -1970,7 +2021,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-forge-github",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-forge-github",
@@ -1982,7 +2033,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-forge-session",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-forge-session",
@@ -1994,7 +2045,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-inspector",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-inspector",
@@ -2006,7 +2057,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-inspector-profile",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-inspector-profile",
@@ -2018,7 +2069,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-liveshare",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-liveshare",
@@ -2030,7 +2081,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-liveshare-protocol",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-liveshare-protocol",
@@ -2042,7 +2093,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-plugin-market-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-plugin-market-bundle",
@@ -2054,7 +2105,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-ralph-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-ralph-bundle",
@@ -2066,7 +2117,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-session-inspector",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-session-inspector",
@@ -2078,7 +2129,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-session-search",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-session-search",
@@ -2090,7 +2141,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-session-titles-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-session-titles-bundle",
@@ -2102,7 +2153,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-speech-to-text",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-speech-to-text",
@@ -2114,7 +2165,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice",
@@ -2126,7 +2177,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-terminal-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-terminal-bundle",
@@ -2137,20 +2188,8 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-experimental-tool-agent-team",
-      "version": "0.2.2-rc.1",
-      "installations": [
-        {
-          "location": "node_modules/@deepseek-ai/dsh-experimental-tool-agent-team",
-          "direct": false,
-          "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
       "name": "@deepseek-ai/dsh-experimental-tool-worktree",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-tool-worktree",
@@ -2162,7 +2201,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-translator",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-translator",
@@ -2174,7 +2213,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-voice-input-bundle",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-voice-input-bundle",
@@ -2186,7 +2225,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-experimental-worktree",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-worktree",
@@ -2198,7 +2237,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-file-reference",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-file-reference",
@@ -2210,7 +2249,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-file-reference-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-file-reference-local",
@@ -2222,7 +2261,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-fs",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-fs",
@@ -2234,7 +2273,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-fs-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-fs-local",
@@ -2246,7 +2285,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-fs-observation-policy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-fs-observation-policy",
@@ -2258,7 +2297,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-fs-patch",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-fs-patch",
@@ -2270,7 +2309,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-fs-sandbox",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-fs-sandbox",
@@ -2282,7 +2321,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-goal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-goal",
@@ -2294,7 +2333,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-goal-round-driver",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-goal-round-driver",
@@ -2306,7 +2345,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-harness-dev-context",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-harness-dev-context",
@@ -2318,7 +2357,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-headless",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-headless",
@@ -2330,7 +2369,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-hmr",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-hmr",
@@ -2342,7 +2381,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-home-paths",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-home-paths",
@@ -2354,7 +2393,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-directory-picker",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-directory-picker",
@@ -2366,7 +2405,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-directory-picker-auto",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-directory-picker-auto",
@@ -2378,7 +2417,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-directory-picker-browse",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-directory-picker-browse",
@@ -2390,7 +2429,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-directory-picker-native",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-directory-picker-native",
@@ -2402,7 +2441,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-frontend-static",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-frontend-static",
@@ -2414,7 +2453,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-open-in-app",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-open-in-app",
@@ -2426,7 +2465,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-plugin-inventory",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-plugin-inventory",
@@ -2438,7 +2477,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-product-telemetry-otel",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-product-telemetry-otel",
@@ -2450,7 +2489,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-host-webserver",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-host-webserver",
@@ -2462,7 +2501,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-http-proxy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-http-proxy",
@@ -2474,7 +2513,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-jobs",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-jobs",
@@ -2486,7 +2525,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-jobs-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-jobs-local",
@@ -2498,7 +2537,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-launch-environment",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-launch-environment",
@@ -2510,7 +2549,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-lazy-require",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-lazy-require",
@@ -2522,7 +2561,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm",
@@ -2534,7 +2573,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm-deepseek",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm-deepseek",
@@ -2546,7 +2585,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm-deepseek-account",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm-deepseek-account",
@@ -2558,7 +2597,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm-deepseek-api-key",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm-deepseek-api-key",
@@ -2570,7 +2609,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm-pi-ai",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm-pi-ai",
@@ -2582,7 +2621,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-llm-retry",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-llm-retry",
@@ -2594,7 +2633,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-mcp-client",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-mcp-client",
@@ -2605,8 +2644,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-mcp-manager",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-mcp-manager",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-mcp-resources",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-mcp-resources",
@@ -2618,7 +2669,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-message-feedback",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-message-feedback",
@@ -2630,7 +2681,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-message-quotes",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-message-quotes",
@@ -2642,7 +2693,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-native-command",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-native-command",
@@ -2653,11 +2704,11 @@
       ]
     },
     {
-      "name": "@deepseek-ai/dsh-office-to-pdf",
-      "version": "0.2.2-rc.1",
+      "name": "@deepseek-ai/dsh-office-kit",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
-          "location": "node_modules/@deepseek-ai/dsh-office-to-pdf",
+          "location": "node_modules/@deepseek-ai/dsh-office-kit",
           "direct": false,
           "optional": false,
           "peer": false
@@ -2666,7 +2717,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-official-bundles",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-official-bundles",
@@ -2678,7 +2729,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-otel",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-otel",
@@ -2690,7 +2741,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-output-retention",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-output-retention",
@@ -2702,7 +2753,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-package-manifest",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-package-manifest",
@@ -2714,7 +2765,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-permission-presets",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-permission-presets",
@@ -2726,7 +2777,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-persona",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-persona",
@@ -2738,7 +2789,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-personalized-recommendations",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-personalized-recommendations",
@@ -2750,7 +2801,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plan-mode",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plan-mode",
@@ -2762,7 +2813,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-detail",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-detail",
@@ -2774,7 +2825,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-manager",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-manager",
@@ -2786,7 +2837,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-market",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-market",
@@ -2798,7 +2849,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-market-index",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-market-index",
@@ -2810,7 +2861,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-package-inventory-deepseek",
@@ -2822,7 +2873,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-plugin-recommendations",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-recommendations",
@@ -2834,7 +2885,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-ptc-runtime",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-ptc-runtime",
@@ -2846,7 +2897,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-ptc-runtime-node",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-ptc-runtime-node",
@@ -2858,7 +2909,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-pwsh-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-pwsh-local",
@@ -2870,7 +2921,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-pwsh-sandbox",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-pwsh-sandbox",
@@ -2882,7 +2933,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-repeat-tool-reminder",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-repeat-tool-reminder",
@@ -2894,7 +2945,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sandbox",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sandbox",
@@ -2906,7 +2957,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sandbox-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sandbox-local",
@@ -2918,7 +2969,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sandbox-policy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sandbox-policy",
@@ -2930,7 +2981,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sandbox-windows-acl",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sandbox-windows-acl",
@@ -2942,7 +2993,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-schedule",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-schedule",
@@ -2954,7 +3005,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-scope",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-scope",
@@ -2966,7 +3017,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sdk-app",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sdk-app",
@@ -2978,7 +3029,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sdk-jsonrpc-server",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sdk-jsonrpc-server",
@@ -2990,7 +3041,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sdk-minimal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sdk-minimal",
@@ -3002,7 +3053,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-sdk-protocol",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-sdk-protocol",
@@ -3014,7 +3065,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session",
@@ -3026,7 +3077,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-checkpoint-policy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-checkpoint-policy",
@@ -3038,7 +3089,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format",
@@ -3050,7 +3101,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format-catalog",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format-catalog",
@@ -3062,7 +3113,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format-v0-to-v1",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format-v0-to-v1",
@@ -3074,7 +3125,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format-v1-to-v2",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format-v1-to-v2",
@@ -3086,7 +3137,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format-v2-to-v3",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format-v2-to-v3",
@@ -3098,7 +3149,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-format-v3-to-v4",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-format-v3-to-v4",
@@ -3110,7 +3161,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-log-deepseek",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-log-deepseek",
@@ -3122,7 +3173,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-log-export",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-log-export",
@@ -3134,7 +3185,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-persistence",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-persistence",
@@ -3146,7 +3197,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-persistence-jsonl",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-persistence-jsonl",
@@ -3158,7 +3209,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-projection",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-projection",
@@ -3170,7 +3221,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-projection-cache",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-projection-cache",
@@ -3182,7 +3233,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-query",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-query",
@@ -3194,7 +3245,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-query-sqlite",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-query-sqlite",
@@ -3206,7 +3257,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-reference",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-reference",
@@ -3218,7 +3269,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-stats",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-stats",
@@ -3230,7 +3281,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-telemetry",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-telemetry",
@@ -3242,7 +3293,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-telemetry-otel",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-telemetry-otel",
@@ -3254,7 +3305,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-title",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-title",
@@ -3266,7 +3317,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-title-all-prompts-llm",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-title-all-prompts-llm",
@@ -3278,7 +3329,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-title-first-prompt-llm",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-title-first-prompt-llm",
@@ -3290,7 +3341,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-title-llm",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-title-llm",
@@ -3302,7 +3353,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-session-turn-outline",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-session-turn-outline",
@@ -3314,7 +3365,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-settings",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-settings",
@@ -3326,7 +3377,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-shell",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-shell",
@@ -3338,7 +3389,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-shell-env",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-shell-env",
@@ -3350,7 +3401,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-skill",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-skill",
@@ -3362,7 +3413,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-skill-badge",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-skill-badge",
@@ -3374,7 +3425,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-skill-filesystem",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-skill-filesystem",
@@ -3386,7 +3437,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-skill-office",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-skill-office",
@@ -3398,7 +3449,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-spill",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-spill",
@@ -3410,7 +3461,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-spill-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-spill-local",
@@ -3422,7 +3473,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-spill-policy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-spill-policy",
@@ -3434,7 +3485,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-storage",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-storage",
@@ -3446,7 +3497,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-storage-domain",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-storage-domain",
@@ -3458,7 +3509,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-storage-json",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-storage-json",
@@ -3470,7 +3521,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-subagent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-subagent",
@@ -3482,7 +3533,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-subagent-fork-in-process",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-subagent-fork-in-process",
@@ -3494,7 +3545,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-subagent-spawn-in-process",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-subagent-spawn-in-process",
@@ -3506,7 +3557,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-subprocess",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-subprocess",
@@ -3518,7 +3569,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-subprocess-local",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-subprocess-local",
@@ -3530,7 +3581,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-system-prompt",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-system-prompt",
@@ -3542,7 +3593,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-terminal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-terminal",
@@ -3554,7 +3605,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-terminal-bash",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-terminal-bash",
@@ -3565,8 +3616,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-terminal-panel",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-terminal-panel",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-time-context",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-time-context",
@@ -3578,7 +3641,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-timeout",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-timeout",
@@ -3590,7 +3653,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tmux-context",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tmux-context",
@@ -3602,7 +3665,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-token-meter",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-token-meter",
@@ -3613,8 +3676,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-tool-agent-team",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-tool-agent-team",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-tool-ask-user",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-ask-user",
@@ -3626,7 +3701,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-bash",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-bash",
@@ -3638,7 +3713,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-bash-persistent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-bash-persistent",
@@ -3650,7 +3725,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-call-timeout-policy",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-call-timeout-policy",
@@ -3662,7 +3737,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-cordis",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-cordis",
@@ -3674,7 +3749,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-executor-native",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-executor-native",
@@ -3686,7 +3761,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-executor-ptc",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-executor-ptc",
@@ -3698,7 +3773,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-fs",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-fs",
@@ -3710,7 +3785,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-fs-search",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-fs-search",
@@ -3722,7 +3797,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-goal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-goal",
@@ -3734,7 +3809,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-jobs",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-jobs",
@@ -3745,8 +3820,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-tool-office",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-tool-office",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-tool-present",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-present",
@@ -3758,7 +3845,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-pwsh",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-pwsh",
@@ -3770,7 +3857,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-pwsh-persistent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-pwsh-persistent",
@@ -3782,7 +3869,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-ralph",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-ralph",
@@ -3794,7 +3881,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-schedule",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-schedule",
@@ -3806,7 +3893,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-session-query",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-session-query",
@@ -3818,7 +3905,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-skill",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-skill",
@@ -3830,7 +3917,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-str-replace-editor",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-str-replace-editor",
@@ -3842,7 +3929,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-subagent",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-subagent",
@@ -3854,7 +3941,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-subagent-control",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-subagent-control",
@@ -3866,7 +3953,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-terminal",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-terminal",
@@ -3878,7 +3965,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-todo",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-todo",
@@ -3890,7 +3977,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-web",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-web",
@@ -3902,7 +3989,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-workflow",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-workflow",
@@ -3914,7 +4001,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-working-directory",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-working-directory",
@@ -3926,7 +4013,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tool-workspace-dependencies",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tool-workspace-dependencies",
@@ -3938,7 +4025,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-tools",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-tools",
@@ -3950,7 +4037,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-typert-loader",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-typert-loader",
@@ -3962,7 +4049,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-typert-protocol",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-typert-protocol",
@@ -3974,7 +4061,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-typert-registry",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-typert-registry",
@@ -3986,7 +4073,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-user-approval",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-user-approval",
@@ -3998,7 +4085,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-user-questions",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-user-questions",
@@ -4010,7 +4097,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-util-code-language",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-util-code-language",
@@ -4022,7 +4109,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-util-crypto",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-util-crypto",
@@ -4033,8 +4120,20 @@
       ]
     },
     {
+      "name": "@deepseek-ai/dsh-util-ripgrep",
+      "version": "0.2.2-rc.5",
+      "installations": [
+        {
+          "location": "node_modules/@deepseek-ai/dsh-util-ripgrep",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        }
+      ]
+    },
+    {
       "name": "@deepseek-ai/dsh-util-time",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-util-time",
@@ -4046,7 +4145,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-util-values",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-util-values",
@@ -4058,7 +4157,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-util-workspace-path",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-util-workspace-path",
@@ -4070,7 +4169,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web",
@@ -4082,7 +4181,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web-app",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web-app",
@@ -4094,7 +4193,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web-deepseek-api",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web-deepseek-api",
@@ -4106,7 +4205,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web-fetch-http",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web-fetch-http",
@@ -4118,7 +4217,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web-frontend",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web-frontend",
@@ -4130,7 +4229,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-web-search-deepseek",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-web-search-deepseek",
@@ -4142,7 +4241,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-win32-process",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-win32-process",
@@ -4154,7 +4253,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-workflow",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-workflow",
@@ -4166,7 +4265,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-workflow-ptc",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-workflow-ptc",
@@ -4178,7 +4277,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-working-directory",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-working-directory",
@@ -4190,7 +4289,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-workspace",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-workspace",
@@ -4202,7 +4301,7 @@
     },
     {
       "name": "@deepseek-ai/dsh-workspace-changes",
-      "version": "0.2.2-rc.1",
+      "version": "0.2.2-rc.5",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-workspace-changes",
@@ -4214,7 +4313,7 @@
     },
     {
       "name": "@deepseek-ai/libreoffice-kit",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit",
@@ -4226,7 +4325,7 @@
     },
     {
       "name": "@deepseek-ai/libreoffice-kit-darwin-arm64",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit-darwin-arm64",
@@ -4244,7 +4343,7 @@
     },
     {
       "name": "@deepseek-ai/libreoffice-kit-darwin-x64",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit-darwin-x64",
@@ -4262,22 +4361,19 @@
     },
     {
       "name": "@deepseek-ai/libreoffice-kit-wasm",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit-wasm",
           "direct": false,
           "optional": true,
-          "peer": false,
-          "os": [
-            "linux"
-          ]
+          "peer": false
         }
       ]
     },
     {
       "name": "@deepseek-ai/libreoffice-kit-win32-arm64",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit-win32-arm64",
@@ -4295,7 +4391,7 @@
     },
     {
       "name": "@deepseek-ai/libreoffice-kit-win32-x64",
-      "version": "0.1.5",
+      "version": "0.2.3",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/libreoffice-kit-win32-x64",
@@ -4409,7 +4505,7 @@
     },
     {
       "name": "@earendil-works/pi-ai",
-      "version": "1.5.2",
+      "version": "1.8.0",
       "installations": [
         {
           "location": "node_modules/@earendil-works/pi-ai",
@@ -4421,7 +4517,7 @@
     },
     {
       "name": "@earendil-works/pi-schema",
-      "version": "1.5.2",
+      "version": "1.8.0",
       "installations": [
         {
           "location": "node_modules/@earendil-works/pi-schema",
@@ -4433,7 +4529,7 @@
     },
     {
       "name": "@earendil-works/pi-telemetry",
-      "version": "1.5.2",
+      "version": "1.8.0",
       "installations": [
         {
           "location": "node_modules/@earendil-works/pi-telemetry",
@@ -4457,7 +4553,7 @@
     },
     {
       "name": "@eslint-community/regexpp",
-      "version": "4.12.3",
+      "version": "4.12.4",
       "installations": [
         {
           "location": "node_modules/@eslint-community/regexpp",
@@ -4469,7 +4565,7 @@
     },
     {
       "name": "@google/genai",
-      "version": "2.21.0",
+      "version": "3.6.1",
       "installations": [
         {
           "location": "node_modules/@google/genai",
@@ -4997,7 +5093,7 @@
     },
     {
       "name": "@joplin/turndown-plugin-gfm",
-      "version": "1.0.68",
+      "version": "1.0.71",
       "installations": [
         {
           "location": "node_modules/@joplin/turndown-plugin-gfm",
@@ -5303,7 +5399,7 @@
     },
     {
       "name": "@mixmark-io/domino",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "installations": [
         {
           "location": "node_modules/@mixmark-io/domino",
@@ -5603,7 +5699,7 @@
     },
     {
       "name": "@smithy/core",
-      "version": "3.40.0",
+      "version": "3.42.0",
       "installations": [
         {
           "location": "node_modules/@smithy/core",
@@ -5615,7 +5711,7 @@
     },
     {
       "name": "@smithy/credential-provider-imds",
-      "version": "4.5.2",
+      "version": "4.6.0",
       "installations": [
         {
           "location": "node_modules/@smithy/credential-provider-imds",
@@ -5669,7 +5765,7 @@
     },
     {
       "name": "@smithy/signature-v4",
-      "version": "5.7.5",
+      "version": "5.7.6",
       "installations": [
         {
           "location": "node_modules/@smithy/signature-v4",
@@ -5681,22 +5777,10 @@
     },
     {
       "name": "@smithy/types",
-      "version": "4.20.0",
+      "version": "4.21.0",
       "installations": [
         {
           "location": "node_modules/@smithy/types",
-          "direct": false,
-          "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
-      "name": "@stablelib/base64",
-      "version": "1.0.1",
-      "installations": [
-        {
-          "location": "node_modules/@stablelib/base64",
           "direct": false,
           "optional": false,
           "peer": false
@@ -5741,7 +5825,7 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "installations": [
         {
           "location": "node_modules/@types/node",
@@ -6125,7 +6209,7 @@
     },
     {
       "name": "bowser",
-      "version": "2.15.0",
+      "version": "2.15.1",
       "installations": [
         {
           "location": "node_modules/bowser",
@@ -6293,7 +6377,7 @@
     },
     {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "installations": [
         {
           "location": "node_modules/cross-spawn",
@@ -6491,7 +6575,7 @@
     },
     {
       "name": "encodeurl",
-      "version": "2.0.1",
+      "version": "2.0.3",
       "installations": [
         {
           "location": "node_modules/encodeurl",
@@ -6586,18 +6670,6 @@
       ]
     },
     {
-      "name": "fast-sha256",
-      "version": "1.3.0",
-      "installations": [
-        {
-          "location": "node_modules/fast-sha256",
-          "direct": false,
-          "optional": false,
-          "peer": false
-        }
-      ]
-    },
-    {
       "name": "fast-uri",
       "version": "3.1.9",
       "installations": [
@@ -6635,7 +6707,7 @@
     },
     {
       "name": "fflate",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "installations": [
         {
           "location": "node_modules/fflate",
@@ -6995,7 +7067,7 @@
     },
     {
       "name": "jose",
-      "version": "6.2.17",
+      "version": "6.3.1",
       "installations": [
         {
           "location": "node_modules/jose",
@@ -7019,7 +7091,7 @@
     },
     {
       "name": "js-yaml",
-      "version": "4.3.2",
+      "version": "4.3.3",
       "installations": [
         {
           "location": "node_modules/js-yaml",
@@ -7151,7 +7223,7 @@
     },
     {
       "name": "lru-cache",
-      "version": "11.5.3",
+      "version": "11.5.4",
       "installations": [
         {
           "location": "node_modules/lru-cache",
@@ -7253,7 +7325,7 @@
     },
     {
       "name": "negotiator",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "installations": [
         {
           "location": "node_modules/compression/node_modules/negotiator",
@@ -7289,7 +7361,7 @@
     },
     {
       "name": "node-addon-native-custom-loader",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-native-custom-loader",
@@ -7301,7 +7373,7 @@
     },
     {
       "name": "node-addon-require-builtin",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin",
@@ -7313,7 +7385,7 @@
     },
     {
       "name": "node-addon-require-builtin-darwin-arm64",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-darwin-arm64",
@@ -7331,7 +7403,7 @@
     },
     {
       "name": "node-addon-require-builtin-darwin-x64",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-darwin-x64",
@@ -7349,7 +7421,7 @@
     },
     {
       "name": "node-addon-require-builtin-linux-arm64-gnu",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-linux-arm64-gnu",
@@ -7370,7 +7442,7 @@
     },
     {
       "name": "node-addon-require-builtin-linux-arm64-musl",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-linux-arm64-musl",
@@ -7391,7 +7463,7 @@
     },
     {
       "name": "node-addon-require-builtin-linux-x64-gnu",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-linux-x64-gnu",
@@ -7412,7 +7484,7 @@
     },
     {
       "name": "node-addon-require-builtin-linux-x64-musl",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-linux-x64-musl",
@@ -7433,7 +7505,7 @@
     },
     {
       "name": "node-addon-require-builtin-win32-arm64-msvc",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-win32-arm64-msvc",
@@ -7451,7 +7523,7 @@
     },
     {
       "name": "node-addon-require-builtin-win32-ia32-msvc",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-win32-ia32-msvc",
@@ -7469,7 +7541,7 @@
     },
     {
       "name": "node-addon-require-builtin-win32-x64-msvc",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "installations": [
         {
           "location": "node_modules/node-addon-require-builtin-win32-x64-msvc",
@@ -7583,7 +7655,7 @@
     },
     {
       "name": "openai",
-      "version": "7.19.0",
+      "version": "7.59.0",
       "installations": [
         {
           "location": "node_modules/openai",
@@ -7727,7 +7799,7 @@
     },
     {
       "name": "pkce-challenge",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "installations": [
         {
           "location": "node_modules/pkce-challenge",
@@ -8171,7 +8243,7 @@
     },
     {
       "name": "standardwebhooks",
-      "version": "1.1.1",
+      "version": "1.4.2",
       "installations": [
         {
           "location": "node_modules/standardwebhooks",
@@ -8387,7 +8459,7 @@
     },
     {
       "name": "ws",
-      "version": "8.22.2",
+      "version": "8.23.1",
       "installations": [
         {
           "location": "node_modules/ws",
@@ -8459,7 +8531,7 @@
     },
     {
       "name": "zod",
-      "version": "4.4.3",
+      "version": "4.6.6",
       "installations": [
         {
           "location": "node_modules/@deepseek-ai/dsh-action-cards/node_modules/zod",
@@ -8480,13 +8552,13 @@
           "peer": false
         },
         {
-          "location": "node_modules/@deepseek-ai/dsh-agent/node_modules/zod",
+          "location": "node_modules/@deepseek-ai/dsh-agent-team/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
         },
         {
-          "location": "node_modules/@deepseek-ai/dsh-api-account-controller/node_modules/zod",
+          "location": "node_modules/@deepseek-ai/dsh-agent/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
@@ -8594,19 +8666,55 @@
           "peer": false
         },
         {
-          "location": "node_modules/@deepseek-ai/dsh-deepseek-account-platform/node_modules/zod",
+          "location": "node_modules/@deepseek-ai/dsh-cua/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
         },
         {
-          "location": "node_modules/@deepseek-ai/dsh-experimental-agent-team/node_modules/zod",
+          "location": "node_modules/@deepseek-ai/dsh-deepseek-account/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-deepseek-chat-import/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
         },
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-api-speech-to-text/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-cot-translation/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-client-ui-forge/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-cua-macos/node_modules/zod",
+          "direct": false,
+          "optional": true,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-forge-github/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-forge-session/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
@@ -8619,6 +8727,12 @@
         },
         {
           "location": "node_modules/@deepseek-ai/dsh-experimental-speech-to-text-sensevoice/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-experimental-worktree/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
@@ -8654,13 +8768,19 @@
           "peer": false
         },
         {
+          "location": "node_modules/@deepseek-ai/dsh-mcp-manager/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
           "location": "node_modules/@deepseek-ai/dsh-message-feedback/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
         },
         {
-          "location": "node_modules/@deepseek-ai/dsh-office-to-pdf/node_modules/zod",
+          "location": "node_modules/@deepseek-ai/dsh-office-kit/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
@@ -8679,6 +8799,12 @@
         },
         {
           "location": "node_modules/@deepseek-ai/dsh-plugin-manager/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-plugin-market/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
@@ -8780,6 +8906,12 @@
           "peer": false
         },
         {
+          "location": "node_modules/@deepseek-ai/dsh-typert-protocol/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
           "location": "node_modules/@deepseek-ai/dsh-typert-registry/node_modules/zod",
           "direct": false,
           "optional": false,
@@ -8793,6 +8925,12 @@
         },
         {
           "location": "node_modules/@deepseek-ai/dsh-user-questions/node_modules/zod",
+          "direct": false,
+          "optional": false,
+          "peer": false
+        },
+        {
+          "location": "node_modules/@deepseek-ai/dsh-working-directory/node_modules/zod",
           "direct": false,
           "optional": false,
           "peer": false
