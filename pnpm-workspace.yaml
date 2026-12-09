@@ -33,6 +33,12 @@ overrides:
   # 4.13.16 is the first release clearing the 2026-11-13 advisories; the
   # parents' ^4 ranges admit it, so the closure stays on the patched line.
   hono: '4.13.16'
+  # 7.5.24 clears the 7.x tar advisory; the electron-builder chain and our own
+  # manifests all admit it in-range, so the closure can share one version.
+  tar: '7.5.24'
+  # 3.5.1 clears both dompurify advisories; mermaid (^3.3.3) and the document
+  # preview panel (^3.4.17) already admit it.
+  dompurify: '3.5.1'
   body-parser: '2.4.0'
   # Both direct parents (@modelcontextprotocol/node 2.1.2 and the SDK 1.32.2)
   # already admit the 2.x server transport; 1.19.17 is the last vulnerable 1.x.
