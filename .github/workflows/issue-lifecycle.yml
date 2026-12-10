@@ -33,9 +33,13 @@ concurrency:
 jobs:
   lifecycle:
     name: Issue lifecycle
+    # The Project App lives in the upstream organization; a fork without its
+    # credentials would fail this job on every issue/PR event. Skip it entirely
+    # unless the App variable is configured (upstream sets it).
     if: >-
       (github.event_name != 'pull_request_review' || github.event.review.state == 'changes_requested') &&
-      (github.event_name != 'pull_request' || github.event.action != 'edited' || github.event.changes.body != null)
+      (github.event_name != 'pull_request' || github.event.action != 'edited' || github.event.changes.body != null) &&
+      vars.DSH_ISSUE_APP_CLIENT_ID != ''
     runs-on: ubuntu-latest
     steps:
       - name: Check out trusted policy
