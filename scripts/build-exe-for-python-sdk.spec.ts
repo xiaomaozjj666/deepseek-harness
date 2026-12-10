@@ -174,7 +174,12 @@ describe('Python runtime executable builder CLI', () => {
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('exec pkg')
-    expect(result.stdout).toContain('--sea --compress Brotli --targets node24-macos-x64')
+    // pkg receives the pinned node patch: v24.24.0's darwin-x64 SEA binary
+    // aborts under dyld TLS on the macOS 15 Intel runners (see Target.pkgSpec).
+    expect(result.stdout).toContain('--sea --compress Brotli --targets node24.22.3-macos-x64')
+    // The product name keeps the canonical target triple.
+    expect(result.stdout).toContain('--output')
+    expect(result.stdout).toContain(join(root, 'dist-exe', 'deepseek-harness-sdk-runtime-macos-x64'))
     expect(result.stdout).toContain('keep only node-pty prebuilds darwin-x64')
     expect(result.stdout).toContain('lock optional resource downloads and copy Office skills')
     expect(result.stdout).toContain(join(root, 'dist-exe', 'macos-x64'))
