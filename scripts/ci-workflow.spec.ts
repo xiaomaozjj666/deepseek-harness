@@ -15,6 +15,61 @@ const runnerPrivatePnpmDestination = /^\$\{\{ runner\.temp \}\}\/setup-pnpm-\$\{
 const nativeWindowsPnpmDestination = '${{ runner.temp }}/setup-pnpm-js-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}'
 
 describe('CI workflow', () => {
+  it.each([
+    ['ci.yml', 'DSH_CI_FAILOVER_LINUX', 'ubuntu-latest'],
+    ['ci-windows.yml', 'DSH_CI_FAILOVER_WINDOWS', 'windows-latest'],
+  ])('keeps fork pull requests off every persistent runner in %s', (file, variable, hosted) => {
+    const workflow = loadWorkflow(`.github/workflows/${file}`)
+    if (!isRecord(workflow.jobs)) throw new TypeError(`${file} must define jobs`)
+    const selectors = Object.entries(workflow.jobs).filter((entry): entry is [string, Record<string, unknown>] => (
+      isRecord(entry[1]) && typeof entry[1]['runs-on'] === 'string' && entry[1]['runs-on'].includes(variable)
+        && entry[1]['runs-on'].includes("'selfhosted'")
+    ))
+    expect(selectors.length).toBeGreaterThan(0)
+    for (const [name, job] of selectors) {
+      const selected = evaluateRunsOn(job['runs-on'], {
+        vars: { [variable]: 'selfhosted' },
+        fromJSON: JSON.parse,
+        matrix: { runner: 'ubuntu-latest' },
+        github: {
+          repository: 'deepseek-harness/deepseek-harness',
+          event: {
+            pull_request: {
+              user: { login: 'contributor' },
+              head: { repo: { full_name: 'contributor/deepseek-harness', fork: true } },
+            },
+          },
+        },
+      })
+      expect(selected, `${name} must use the hosted fallback for a fork`).toBe(hosted)
+    }
+  })
+
+  it('uses hosted cache and Playwright setup after a fork falls back from self-hosted', () => {
+    const workflow = loadWorkflow('.github/workflows/ci.yml')
+    if (!isRecord(workflow.jobs)) throw new TypeError('CI must define jobs')
+    const steps = Object.values(workflow.jobs).flatMap(job => (
+      isRecord(job) && Array.isArray(job.steps) ? job.steps.filter(isRecord) : []
+    ))
+    const hostedSteps = steps.filter(step => typeof step.if === 'string' && step.if.includes("DSH_CI_FAILOVER_LINUX != 'selfhosted'"))
+    const vmSteps = steps.filter(step => typeof step.if === 'string' && step.if.includes("DSH_CI_FAILOVER_LINUX == 'selfhosted'"))
+    expect(hostedSteps).toHaveLength(6)
+    expect(vmSteps).toHaveLength(1)
+    const evaluate = (step: Record<string, unknown>, fullName: string, fork: boolean): unknown => runInNewContext(String(step.if), {
+      vars: { DSH_CI_FAILOVER_LINUX: 'selfhosted' },
+      github: {
+        repository: 'deepseek-harness/deepseek-harness',
+        event: { pull_request: { user: { login: 'contributor' }, head: { repo: { full_name: fullName, fork } } } },
+      },
+    }, { timeout: 1000 })
+    for (const step of hostedSteps) {
+      expect(evaluate(step, 'contributor/deepseek-harness', true), `${String(step.name ?? step.uses)} on a fork`).toBe(true)
+      expect(evaluate(step, 'deepseek-harness/deepseek-harness', false), `${String(step.name ?? step.uses)} on the VM`).toBe(false)
+    }
+    expect(evaluate(vmSteps[0]!, 'contributor/deepseek-harness', true)).toBe(false)
+    expect(evaluate(vmSteps[0]!, 'deepseek-harness/deepseek-harness', false)).toBe(true)
+  })
+
   it('keeps at most eleven worker jobs active across PR workflows while Python runtime targets follow the SDK suite', () => {
     const ci = loadWorkflow('.github/workflows/ci.yml')
     const ciWindows = loadWorkflow('.github/workflows/ci-windows.yml')
@@ -145,6 +200,7 @@ describe('CI workflow', () => {
       'python-runtime',
       'python-sdk',
       'windows-build',
+      'windows-coverage',
       'windows-native-tests',
     ])
   })
@@ -473,12 +529,15 @@ describe('CI workflow', () => {
     }
 
     expect(windowsCoverage.name).toBe('windows node 24 / coverage')
+    expect(windowsCoverage['continue-on-error']).not.toBe(true)
     expect(windowsCoverage.env).toMatchObject({ DSH_COVERAGE_PARTITIONS: "${{ vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '4' || '' }}" })
     const coverageSteps = windowsCoverage.steps as unknown[]
     const coverageCommands = coverageSteps.filter((step): step is Record<string, unknown> & { run: string } => (
       isRecord(step) && typeof step.run === 'string'
     ))
-    expect(coverageCommands.map(step => step.run)).toContain('pnpm run check:ci:coverage')
+    const requiredCoverage = coverageCommands.find(step => step.run === 'pnpm run check:ci:coverage')
+    expect(requiredCoverage).toBeDefined()
+    expect(requiredCoverage?.['continue-on-error']).not.toBe(true)
     // Windows coverage runs zero-build like the Linux lane: workspace imports
     // resolve to src through the tsconfig paths map, and the lib-consuming
     // suites (webworker-packer image-loadable, webworker-runtime
@@ -499,6 +558,17 @@ describe('CI workflow', () => {
     expect(nativeTestCommand).toContain('--testTimeout 90000')
     expect(nativeTestCommand).toContain('tool-pwsh/tests/loader.spec.ts')
     expect(nativeTestCommand).toContain('workflow-ptc.spec.ts')
+
+    const requiredBuiltSmoke = buildCommands.find(step => step.run === 'pnpm run check:ci:windows-built-smoke-ready')
+    expect(requiredBuiltSmoke).toMatchObject({
+      name: 'Run required Windows built-bin smoke',
+      shell: 'pwsh',
+    })
+    expect(requiredBuiltSmoke?.['continue-on-error']).not.toBe(true)
+    expect(buildCommands.findIndex(step => step === requiredBuiltSmoke))
+      .toBeGreaterThan(buildCommands.findIndex(step => step.run === 'pnpm run check:ci:windows-blocking'))
+    expect(buildCommands.findIndex(step => step === requiredBuiltSmoke))
+      .toBeLessThan(buildCommands.findIndex(step => step.id === 'observational'))
 
     expect(windowsWorkflow.jobs['windows-observational']).toBeUndefined()
     expect(windowsBuild['continue-on-error']).not.toBe(true)
@@ -561,9 +631,9 @@ describe('CI workflow', () => {
     expect(serialGate!.env).toMatchObject({ DSH_COVERAGE_TEST_TIMEOUT_MS: '90000' })
 
     expect(aggregate.needs).not.toContain('windows')
-    // windows-coverage is temporarily non-blocking while Windows ACP
-    // half-close tests are stabilized; observational stays out too.
-    expect(windowsAggregate.needs).toEqual(['windows-build', 'windows-native-tests'])
+    // Coverage and the separate built-bin smoke are required; only the
+    // observational diagnostics remain outside the aggregate verdict.
+    expect(windowsAggregate.needs).toEqual(['windows-build', 'windows-coverage', 'windows-native-tests'])
     expect(windowsAggregate.name).toBe('windows checks passed')
     expect(windowsAggregate['runs-on']).toBe(aggregate['runs-on'])
     expect(windowsAggregate.if).toBe(aggregate.if)
@@ -613,7 +683,15 @@ describe('CI workflow', () => {
       return evaluateRunsOn(expression, {
         vars,
         fromJSON: JSON.parse,
-        github: { event: { pull_request: { user: { login } } } },
+        github: {
+          repository: 'deepseek-harness/deepseek-harness',
+          event: {
+            pull_request: {
+              user: { login },
+              head: { repo: { full_name: 'deepseek-harness/deepseek-harness', fork: false } },
+            },
+          },
+        },
       })
     }
     for (const [name, selector, variable, pool, hosted] of [
@@ -1037,7 +1115,7 @@ describe('CI workflow', () => {
     // pinned by scripts/lane-test-budget.spec.ts.
     const config = readFileSync(resolve(root, 'vitest.config.ts'), 'utf8')
 
-    expect(config).toContain('const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV])')
+    expect(config).toContain("const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV] ?? '90000')")
     expect(config.match(/^ {10}\.\.\.laneTestBudget,$/gm)).toHaveLength(2)
   })
 })
@@ -1520,6 +1598,29 @@ describe('Issue lifecycle workflow', () => {
     // issue-policy owns PR validation; it is read-only and a real gate.
     const policyPullRequest = workflowEvent(policy, 'pull_request')
     expect(policyPullRequest.types).toContain('ready_for_review')
+  })
+
+  it('skips secret-dependent lifecycle work for fork pull requests and reviews', () => {
+    const condition = workflowJob(loadWorkflow('.github/workflows/issue-lifecycle.yml'), 'lifecycle').if
+    if (typeof condition !== 'string') throw new TypeError('Issue lifecycle job must define a condition')
+    const evaluate = (eventName: string, headRepository: string): unknown => runInNewContext(condition, {
+      vars: { DSH_ISSUE_APP_CLIENT_ID: 'configured' },
+      github: {
+        repository: 'deepseek-harness/deepseek-harness',
+        event_name: eventName,
+        event: {
+          action: 'opened',
+          changes: {},
+          review: { state: 'changes_requested' },
+          pull_request: { head: { repo: { full_name: headRepository } } },
+        },
+      },
+    }, { timeout: 1000 })
+
+    for (const eventName of ['pull_request', 'pull_request_review']) {
+      expect(evaluate(eventName, 'contributor/deepseek-harness'), `${eventName} from a fork`).toBe(false)
+      expect(evaluate(eventName, 'deepseek-harness/deepseek-harness'), `${eventName} from the upstream repository`).toBe(true)
+    }
   })
 
   it('mints Project credentials only after preflight and always revalidates current metadata', () => {

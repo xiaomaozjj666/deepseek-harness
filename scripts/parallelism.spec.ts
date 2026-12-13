@@ -15,9 +15,9 @@ describe('default worker budget', () => {
     expect(describeDefaultParallelism({}, 256)).toBe('12 local default worker(s) of 256 CPU(s)')
   })
 
-  it('lets Vitest forks use a larger local cap', () => {
-    expect(LOCAL_TEST_PARALLELISM_CAP).toBe(48)
-    expect(defaultParallelism({}, 256, LOCAL_TEST_PARALLELISM_CAP)).toBe(48)
+  it('bounds local Vitest forks while leaving the CI override explicit', () => {
+    expect(LOCAL_TEST_PARALLELISM_CAP).toBe(4)
+    expect(defaultParallelism({}, 256, LOCAL_TEST_PARALLELISM_CAP)).toBe(4)
     expect(defaultParallelism({ CI: 'true' }, 256, LOCAL_TEST_PARALLELISM_CAP)).toBe(256)
   })
 })

@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
+import type { LookupAddress } from 'node:dns'
 import { Context } from '@deepseek-ai/cordis'
 import WebRuntime from '@deepseek-ai/dsh-web'
 import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@deepseek-ai/dsh-web-fetch-http'
 import type { HttpFetchLimits } from '@deepseek-ai/dsh-web-fetch-http'
 import * as fetchPlugin from '@deepseek-ai/dsh-web-fetch-http'
 import {
+  assertPublicFetchAddress,
   classifyContentType,
   decoderForCharset,
   isSameOrigin,
@@ -24,6 +26,39 @@ const limits: HttpFetchLimits = {
   userAgent: 'test-agent/1.0',
 }
 
+type AddressResolver = (hostname: string) => Promise<LookupAddress[]>
+const publicAddresses = (): LookupAddress[] => [{ address: '8.8.8.8', family: 4 }]
+
+/** A real HTTP provider whose admitted public hostname is carried to a disposable loopback server. */
+class LoopbackHttpFetchProvider extends HttpFetchProvider {
+  constructor(limits: HttpFetchLimits, private readonly resolver: AddressResolver = () => Promise.resolve(publicAddresses())) {
+    super(limits)
+  }
+
+  protected override resolveAddresses(hostname: string): Promise<LookupAddress[]> {
+    return this.resolver(hostname)
+  }
+
+  protected override async createDirectDispatcher(_addresses: LookupAddress[]) {
+    const { Agent } = await import('undici')
+    return new Agent({
+      connect: {
+        lookup: (_hostname, options, callback) => {
+          if (options.all) callback(null, [{ address: '127.0.0.1', family: 4 }])
+          else callback(null, '127.0.0.1', 4)
+        },
+      },
+    })
+  }
+}
+
+/** Exposes the production pinned connector to verify its actual socket routing. */
+class PinnedHttpFetchProvider extends HttpFetchProvider {
+  dispatcher(addresses: LookupAddress[]) {
+    return this.createDirectDispatcher(addresses)
+  }
+}
+
 type Handler = (req: IncomingMessage, res: ServerResponse) => void
 
 let server: Server
@@ -35,7 +70,7 @@ beforeEach(async () => {
   server = createServer((req, res) => { handler(req, res) })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   const { port } = server.address() as AddressInfo
-  base = `http://127.0.0.1:${port}`
+  base = `http://public.test:${port}`
 })
 
 afterEach(async () => {
@@ -44,8 +79,8 @@ afterEach(async () => {
   await new Promise<void>(resolve => server.close(() => { resolve() }))
 })
 
-function provider(overrides: Partial<HttpFetchLimits> = {}): HttpFetchProvider {
-  return new HttpFetchProvider({ ...limits, ...overrides })
+function provider(overrides: Partial<HttpFetchLimits> = {}, resolver?: AddressResolver): HttpFetchProvider {
+  return new LoopbackHttpFetchProvider({ ...limits, ...overrides }, resolver)
 }
 
 describe('policy helpers', () => {
@@ -59,6 +94,26 @@ describe('policy helpers', () => {
     const exact = `${prefix}${'a'.repeat(WEB_FETCH_MAX_URL_LENGTH - prefix.length)}`
     expect(validateFetchUrl(exact).href).toBe(exact)
     expect(() => validateFetchUrl(`${exact}a`)).toThrow(expect.objectContaining({ code: 'WEB_INVALID_URL' }))
+  })
+
+  it('admits only globally routable unicast addresses', () => {
+    expect(() => { assertPublicFetchAddress('8.8.8.8') }).not.toThrow()
+    expect(() => { assertPublicFetchAddress('2001:4860:4860::8888') }).not.toThrow()
+    expect(() => { assertPublicFetchAddress('::ffff:8.8.8.8') }).not.toThrow()
+    for (const address of ['10.0.0.1', '169.254.169.254', '::1', 'fc00::1', '::ffff:127.0.0.1', 'not-an-ip']) {
+      expect(() => { assertPublicFetchAddress(address) }).toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
+    }
+  })
+
+  it('pins a direct socket to the addresses admitted by preflight', async () => {
+    const dispatcher = await new PinnedHttpFetchProvider(limits).dispatcher([{ address: '127.0.0.1', family: 4 }])
+    try {
+      const { fetch } = await import('undici')
+      const response = await fetch(base, { dispatcher })
+      expect(await response.text()).toBe('default')
+    } finally {
+      await dispatcher.close()
+    }
   })
 
   it('classifies content types', () => {
@@ -297,6 +352,24 @@ describe('HttpFetchProvider charset recovery', () => {
 })
 
 describe('HttpFetchProvider redirects', () => {
+  it('re-resolves every hop and blocks a same-origin redirect after DNS rebinds to loopback', async () => {
+    let requests = 0
+    let lookups = 0
+    handler = (_req, res) => {
+      requests++
+      if (requests === 1) { res.writeHead(302, { location: '/metadata' }); res.end() }
+      else { res.writeHead(200, { 'content-type': 'text/plain' }); res.end('secret') }
+    }
+    const resolver = (): Promise<LookupAddress[]> => {
+      lookups++
+      return Promise.resolve([{ address: lookups === 1 ? '8.8.8.8' : '127.0.0.1', family: 4 }])
+    }
+    await expect(provider({}, resolver).fetch({ url: `${base}/start` }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
+    expect(requests).toBe(1)
+    expect(lookups).toBe(2)
+  })
+
   it('follows a same-origin redirect and reports the final URL', async () => {
     handler = (req, res) => {
       if (req.url === '/start') { res.writeHead(302, { location: '/end' }); res.end() }
@@ -315,7 +388,7 @@ describe('HttpFetchProvider redirects', () => {
 
   it('re-validates a redirect target, rejecting same-origin credentials in the Location', async () => {
     const { port } = server.address() as AddressInfo
-    handler = (_req, res) => { res.writeHead(302, { location: `http://user:pass@127.0.0.1:${port}/` }); res.end() }
+    handler = (_req, res) => { res.writeHead(302, { location: `http://user:pass@public.test:${port}/` }); res.end() }
     await expect(provider().fetch({ url: base }))
       .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
   })
@@ -401,10 +474,57 @@ describe('HttpFetchProvider redirects', () => {
 })
 
 describe('HttpFetchProvider invalid URLs and abort', () => {
-  it.each(['localhost', '127.0.0.1'])('fetches a non-public destination at %s', async (host) => {
+  it.each([
+    'localhost',
+    '127.0.0.1',
+    '127.1',
+    '0x7f000001',
+    '2130706433',
+    '10.0.0.1',
+    '172.16.0.1',
+    '192.168.1.1',
+    '100.64.0.1',
+    '169.254.169.254',
+    '[::1]',
+    '[::ffff:127.0.0.1]',
+    '[fe80::1]',
+    '[fd00:ec2::254]',
+  ])('rejects non-public destination %s before any HTTP request', async (host) => {
     const { port } = server.address() as AddressInfo
-    const result = await provider().fetch({ url: `http://${host}:${port}/` })
-    expect(result.body).toEqual({ kind: 'text', content: 'default' })
+    let requests = 0
+    handler = (_req, res) => { requests++; res.writeHead(200, { 'content-type': 'text/plain' }); res.end('secret') }
+    await expect(new HttpFetchProvider(limits).fetch({ url: `http://${host}:${port}/` }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
+    expect(requests).toBe(0)
+  })
+
+  it.each([
+    { address: '10.20.30.40', family: 4 },
+    { address: '169.254.169.254', family: 4 },
+    { address: '::1', family: 6 },
+    { address: 'fd00::1', family: 6 },
+  ] as const)('blocks DNS result $address without contacting the destination', async (address) => {
+    let requests = 0
+    handler = (_req, res) => { requests++; res.writeHead(200, { 'content-type': 'text/plain' }); res.end('secret') }
+    await expect(provider({}, () => Promise.resolve([address])).fetch({ url: base }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
+    expect(requests).toBe(0)
+  })
+
+  it('rejects the entire hop when any resolved address is private', async () => {
+    const resolver = (): Promise<LookupAddress[]> => Promise.resolve([
+      ...publicAddresses(), { address: '192.168.1.10', family: 4 },
+    ])
+    await expect(provider({}, resolver).fetch({ url: base }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
+  })
+
+  it.each(['empty', 'failure'] as const)('fails closed when DNS returns %s', async (outcome) => {
+    const resolver = (): Promise<LookupAddress[]> => outcome === 'empty'
+      ? Promise.resolve([])
+      : Promise.reject(new Error('NXDOMAIN'))
+    await expect(provider({}, resolver).fetch({ url: base }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_PROVIDER_ERROR' }))
   })
 
   it('rejects a non-http scheme before any network access', async () => {
@@ -453,8 +573,8 @@ describe('HttpFetchProvider invalid URLs and abort', () => {
   })
 
   it('maps a connection failure to WEB_PROVIDER_ERROR', async () => {
-    // Port 1 on loopback is not listening: a real connection failure (not abort).
-    await expect(provider().fetch({ url: 'http://127.0.0.1:1/' }))
+    // The admitted public hostname is pinned by the fixture to unused loopback port 1.
+    await expect(provider().fetch({ url: 'http://public.test:1/' }))
       .rejects.toThrow(expect.objectContaining({ code: 'WEB_PROVIDER_ERROR' }))
   })
 })
@@ -498,8 +618,8 @@ describe('web-fetch-http plugin registration', () => {
     const ctx = new Context()
     await ctx.plugin(WebRuntime, { fetchProvider: LOCAL_FETCH_PROVIDER_ID })
     const fiber = await ctx.plugin(fetchPlugin, {})
-    await expect(ctx.web.fetch({ url: `${base}/` }))
-      .resolves.toMatchObject({ statusCode: 200 })
+    await expect(ctx.web.fetch({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/` }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
     await fiber.dispose()
     await expect(ctx.web.fetch({ url: `${base}/` }))
       .rejects.toThrow(expect.objectContaining({ code: 'WEB_PROVIDER_CONFIGURED_MISSING' }))
@@ -548,8 +668,8 @@ describe('web-fetch-http plugin registration', () => {
     const ctx = new Context()
     await ctx.plugin(WebRuntime, { fetchProvider: LOCAL_FETCH_PROVIDER_ID })
     const fiber = await ctx.plugin(fetchPlugin, { maxRedirects: 0 })
-    await expect(ctx.web.fetch({ url: `${base}/` }))
-      .resolves.toMatchObject({ statusCode: 200 })
+    await expect(ctx.web.fetch({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/` }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
     await fiber.dispose()
   })
 })

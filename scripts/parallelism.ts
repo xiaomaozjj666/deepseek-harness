@@ -13,8 +13,8 @@ import { availableParallelism } from 'node:os'
 /** Largest default worker count outside CI. */
 export const LOCAL_PARALLELISM_CAP = 12
 
-/** Largest default Vitest fork count outside CI, for unit and coverage runs. */
-export const LOCAL_TEST_PARALLELISM_CAP = 48
+/** Largest default Vitest fork count outside CI, bounded to keep the full inventory reproducible. */
+export const LOCAL_TEST_PARALLELISM_CAP = 4
 
 /**
  * Resolve the default worker budget for one process.

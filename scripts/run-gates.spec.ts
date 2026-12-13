@@ -188,8 +188,8 @@ describe('CI worker allocation', () => {
   it('caps local defaults below the CPU count Node reports', () => {
     expect(ciWorkerEnvironment('ci-coverage', {}, 256)).toMatchObject({
       DSH_OXLINT_THREADS: '6',
-      DSH_COVERAGE_MAX_WORKERS: '48',
-      DSH_COVERAGE_PARTITIONS: '32',
+      DSH_COVERAGE_MAX_WORKERS: '4',
+      DSH_COVERAGE_PARTITIONS: '3',
       DSH_WEB_SNAPSHOT_WORKERS: '12',
     })
     expect(defaultConcurrency('ci-static', 60, 256, {})).toEqual({
@@ -252,6 +252,7 @@ describe('gate graph validation', () => {
     'ci-windows-blocking',
     'ci-windows-complete',
     'ci-windows-observational-ready',
+    'ci-windows-built-smoke-ready',
     'node-compat',
     'check-all',
     'hygiene',
@@ -502,6 +503,16 @@ describe('gate graph validation', () => {
     },
   )
 
+  it('separates required Windows built smoke from non-blocking diagnostics', () => {
+    const required = withPnpmEntrypoint(() => gatesForMode('ci-windows-built-smoke-ready'))
+    const observational = withPnpmEntrypoint(() => gatesForMode('ci-windows-observational-ready'))
+
+    expect(required.map(gate => gate.id)).toEqual(['electron-install', 'built-bin-smoke'])
+    expect(required[1]).toMatchObject({ needs: ['electron-install'], after: [] })
+    expect(required[1]?.allowFailure).not.toBe(true)
+    expect(observational.some(gate => ['electron-install', 'built-bin-smoke'].includes(gate.id))).toBe(false)
+  })
+
   it('keeps native Windows coverage blocking and behind the complete build', () => {
     const complete = withPnpmEntrypoint(() => gatesForMode('ci-windows-complete'))
     const observational = withPnpmEntrypoint(() => gatesForMode('ci-windows-observational-ready'))
@@ -528,18 +539,17 @@ describe('gate graph validation', () => {
     }
   })
 
-  it('runs the Windows built-bin smoke after other observational gates settle', () => {
-    const observational = withPnpmEntrypoint(() => gatesForMode('ci-windows-observational-ready'))
-    const builtBin = observational.find(gate => gate.id === 'built-bin-smoke')
+  it('runs the Windows built-bin smoke after other complete-lane gates settle', () => {
+    const complete = withPnpmEntrypoint(() => gatesForMode('ci-windows-complete'))
+    const builtBin = complete.find(gate => gate.id === 'built-bin-smoke')
 
-    expect(builtBin?.after).toEqual(
-      observational.filter(gate => gate.id !== 'built-bin-smoke').map(gate => gate.id),
-    )
-
-    const completeBuiltBin = withPnpmEntrypoint(() => gatesForMode('ci-windows-complete'))
-      .find(gate => gate.id === 'built-bin-smoke')
-    expect(completeBuiltBin?.after).toContain('windows-site')
-    expect(completeBuiltBin?.after).not.toContain('docs-site-build')
+    expect(builtBin?.after).toHaveLength(complete.length - 1)
+    expect(builtBin?.after).toEqual(expect.arrayContaining(
+      complete.filter(gate => gate.id !== 'built-bin-smoke').map(gate => gate.id),
+    ))
+    expect(builtBin?.after).toContain('windows-site')
+    expect(builtBin?.after).not.toContain('docs-site-build')
+    expect(builtBin?.allowFailure).not.toBe(true)
   })
 
   it('reuses the Windows build without dropping diagnostics or rebuilding the workspace', () => {
@@ -550,8 +560,11 @@ describe('gate graph validation', () => {
     }
 
     expect(scripts['check:ci:windows-observational-ready']).toBe('tsx scripts/run-gates.ts ci-windows-observational-ready')
+    expect(scripts['check:ci:windows-built-smoke-ready']).toBe('tsx scripts/run-gates.ts ci-windows-built-smoke-ready')
     expect(scripts).not.toHaveProperty('check:ci:windows-observational')
-    const completeOnly = new Set(['build', 'windows-site', 'native-system', 'coverage', 'coverage-exempt-heavy'])
+    const completeOnly = new Set([
+      'build', 'windows-site', 'native-system', 'coverage', 'coverage-exempt-heavy', 'electron-install', 'built-bin-smoke',
+    ])
     const shared = complete.filter(gate => !completeOnly.has(gate.id))
     expect(ready.map(gate => gate.id).sort()).toEqual([...shared.map(gate => gate.id), 'docs-site-build'].sort())
     expect(ready.some(gate => gate.id === 'build')).toBe(false)
@@ -567,12 +580,12 @@ describe('gate graph validation', () => {
     expect(complete.find(gate => gate.id === 'coverage')).toBeDefined()
   })
 
-  it('runs built Windows smoke after failed diagnostics settle on an existing build', async () => {
-    const ready = withPnpmEntrypoint(() => gatesForMode('ci-windows-observational-ready'))
+  it('runs built Windows smoke after failed diagnostics settle on a complete build', async () => {
+    const complete = withPnpmEntrypoint(() => gatesForMode('ci-windows-complete'))
     const settled = new Set<string>()
-    const results = await runGates(ready, 8, async (subject) => {
+    const results = await runGates(complete, 8, async (subject) => {
       if (subject.id === 'built-bin-smoke') {
-        expect(settled.size).toBe(ready.length - 1)
+        expect(settled.size).toBe(complete.length - 1)
         expect(settled.has('doc-graphs')).toBe(true)
       }
       settled.add(subject.id)
@@ -600,7 +613,7 @@ describe('gate graph validation', () => {
     })
   })
 
-  it.each(['ci-windows-complete', 'ci-windows-observational-ready'] as const)(
+  it.each(['ci-windows-complete', 'ci-windows-built-smoke-ready'] as const)(
     'provisions the locked Electron binary before built smoke in %s', (mode) => {
       const gates = withPnpmEntrypoint(() => gatesForMode(mode))
       const install = gates.find(gate => gate.id === 'electron-install')
@@ -614,8 +627,8 @@ describe('gate graph validation', () => {
     },
   )
 
-  it.each(['ci-windows-complete', 'ci-windows-observational-ready'] as const)(
-    'keeps failed Electron provisioning visible without stopping unrelated diagnostics in %s', async (mode) => {
+  it.each(['ci-windows-complete', 'ci-windows-built-smoke-ready'] as const)(
+    'keeps failed Electron provisioning visible and skips built smoke in %s', async (mode) => {
       const gates = withPnpmEntrypoint(() => gatesForMode(mode))
       const attempted: string[] = []
       const results = await runGates(gates, 8, async (subject) => {
@@ -625,13 +638,15 @@ describe('gate graph validation', () => {
       expect(results.filter(result => result.status === 'failed').map(result => result.gate.id)).toEqual(['electron-install'])
       expect(attempted).not.toContain('built-bin-smoke')
       expect(results.find(result => result.gate.id === 'built-bin-smoke')?.status).toBe('skipped')
-      expect(results.find(result => result.gate.id === 'doc-graphs')?.status).toBe('passed')
       if (mode === 'ci-windows-complete') {
+        expect(results.find(result => result.gate.id === 'doc-graphs')?.status).toBe('passed')
         expect(results.filter(result => result.status === 'failed' && !result.gate.allowFailure).map(result => result.gate.id))
           .toEqual(['electron-install'])
         expect(attempted).not.toContain('coverage')
         expect(results.find(result => result.gate.id === 'coverage')?.status).toBe('skipped')
         expect(results.find(result => result.gate.id === 'coverage-exempt-heavy')?.status).toBe('passed')
+      } else {
+        expect(results).toHaveLength(2)
       }
     },
   )

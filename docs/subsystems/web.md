@@ -133,7 +133,7 @@ Selection never depends on registration, config, or HMR order: a capability has 
 
 The shipped Cordis, Code, and Standard presets expose `web_fetch` in every sandbox and approval mode without per-call confirmation. File sandbox presets do not govern Web network access. A deployment that needs confirmation must add a `tools/pre-execute` policy or disable fetch.
 
-The HTTP provider does not restrict destination addresses: `web_fetch` reaches loopback, private-network, and cloud metadata hosts like any other host, and a model can send data to any URL it can reach. A cross-origin redirect requires a new tool call. A deployment that must keep the model away from private destinations needs network confinement, a `tools/pre-execute` policy, or no fetch tool.
+The HTTP provider resolves and validates every hop before an HTTP request. It rejects loopback, private-network, carrier-grade NAT, link-local, multicast, reserved, and cloud metadata addresses with `WEB_BLOCKED_URL`, including when a DNS answer set mixes public and non-public addresses. Direct sockets are pinned to the validated answers; an installed proxy receives the request only after the same preflight. A same-origin redirect is resolved and checked again, while a cross-origin redirect requires a new tool call. The model can still send data to any reachable public URL, so file sandbox presets do not replace network approval or egress policy.
 
 ## Errors
 

@@ -60,6 +60,28 @@ describe('GitRunner', () => {
 })
 
 describe('snapshots and diffs', () => {
+  it.each(['clean', 'process'] as const)('does not execute a repository-configured %s filter', async (kind) => {
+    const cwd = await scratchDir(`dsh-git-${kind}-filter-`, cleanups)
+    git(cwd, 'init', '-q', '-b', 'main')
+    const marker = `filter-${kind}-executed`
+    await writeFile(join(cwd, 'filter.cjs'), [
+      "const { writeFileSync } = require('node:fs')",
+      'writeFileSync(process.argv[2], \'executed\')',
+      'process.stdin.pipe(process.stdout)',
+      '',
+    ].join('\n'))
+    await writeFile(join(cwd, '.gitattributes'), 'payload.txt filter=evil\n')
+    await writeFile(join(cwd, 'payload.txt'), 'unchanged\n')
+    git(cwd, 'config', `filter.evil.${kind}`, `node filter.cjs ${marker}`)
+    const { git: runnerGit } = await runner()
+    const workspace = (await locateGitWorkspace(
+      runnerGit, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal,
+    ))!
+
+    await expect(snapshotTree(runnerGit, workspace, signal)).resolves.toMatch(/^[0-9a-f]{40,64}$/)
+    await expect(readFile(join(cwd, marker), 'utf8')).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('snapshots a repository whose index holds unmerged entries without touching that index', async () => {
     const cwd = await scratchDir('dsh-git-conflict-', cleanups)
     git(cwd, 'init', '-q', '-b', 'main')

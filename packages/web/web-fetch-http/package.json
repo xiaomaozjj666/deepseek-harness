@@ -34,12 +34,13 @@
     "@deepseek-ai/dsh-web": "workspace:*"
   },
   "dependencies": {
+    "@deepseek-ai/dsh-http-proxy": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
+    "ipaddr.js": "^2.5.0",
     "undici": "8.12.2"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
     "@deepseek-ai/dsh-timeout": "workspace:*",
     "@deepseek-ai/dsh-web": "workspace:*"
   }

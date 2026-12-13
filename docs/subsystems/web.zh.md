@@ -133,7 +133,7 @@ type WebFetchBody =
 
 已交付的 Cordis、Code 与 Standard preset 会在所有 sandbox 和审批模式下暴露 `web_fetch`，无需逐次确认。文件 sandbox preset 不管辖 Web 网络访问。需要确认步骤的部署必须添加 `tools/pre-execute` 策略或禁用抓取。
 
-HTTP 提供方不限制目的地址：`web_fetch` 会像访问其他主机一样访问 loopback、内网与云元数据主机，模型也可以把数据发送到它能访问的任何 URL。跨源重定向需要新的工具调用。需要阻止模型访问私有目的地址的部署必须使用网络隔离、`tools/pre-execute` 策略，或不挂载抓取工具。
+HTTP 提供方在发送 HTTP 请求前解析并校验每一跳。只要任一 DNS 结果属于 loopback、内网、运营商级 NAT、链路本地、组播、保留地址或云元数据地址，就以 `WEB_BLOCKED_URL` 拒绝整跳，包括公网与非公网地址混合的结果集。直接连接的 socket 固定使用通过校验的结果；已安装的代理也只会在相同预检之后收到请求。同源重定向会重新解析并检查，跨源重定向则需要新的工具调用。模型仍可向任何可访问的公网 URL 发送数据，因此文件 sandbox preset 不能代替网络审批或出口策略。
 
 ## 错误
 

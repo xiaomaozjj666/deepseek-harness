@@ -65,7 +65,7 @@ The bundle mounts [MCP resources](../../mcp/mcp-resources/README.md) once. Confi
 
 ### Shell tools per platform
 
-On macOS and Linux you get the bash shell tools; on Windows you get the PowerShell twins instead, so exactly one shell stack is available per machine. The safety behavior is identical on every platform. A Windows host that prefers the unconfined PowerShell executor can switch the shell rows in its profile patch — the switch must disable both PowerShell rows and re-enable both bash rows, otherwise the profile fails to load.
+On macOS and Linux you get the bash shell tools; on Windows you get the PowerShell twins instead, so exactly one shell stack is available per machine. Process-sandbox enforcement is platform-dependent rather than identical: macOS Seatbelt and Linux bwrap report `full`; Linux Landlock can report `partial` on older ABIs; Windows ACL reports `partial` because NTFS hard links alias workspace files to external paths, reads stay unconfined, and trees another AppContainer tool has ACL'd with a package SID are unreadable to the Low-integrity child. Seatbelt, bwrap, and Landlock support explicit additional writable roots under `workspace-write`, whereas Windows ACL rejects such subprocesses with `SANDBOX_UNSUPPORTED_POLICY`. A Windows host that prefers the unconfined PowerShell executor can switch the shell rows in its profile patch — the switch must disable both PowerShell rows and re-enable both bash rows, otherwise the profile fails to load.
 
 ### Changing the defaults
 
@@ -87,7 +87,7 @@ A patch replaces the targeted row's whole `config` rather than merging into it. 
 
 ### Platform gating
 
-The patch gates the two shell stacks by platform on its own rows: `bash-sandbox` and `tool-bash` carry `disabled: !!js process.platform === 'win32'`, and their twins `pwsh-sandbox` and `tool-pwsh` mount on win32 only with the inverted expression. The permission surface stays identical to POSIX: the sandbox policy executes the same file-effect policy through the Windows ACL restricted-token runner (`dsh-sandbox-local` → `@deepseek-ai/dsh-sandbox-windows-acl`), and `fs-sandbox` keeps fencing `ctx.fs` writes — mounting `dsh-fs-local` alongside it would double-register `ctx.fs` and fail the load.
+The patch gates the two shell stacks by platform on its own rows: `bash-sandbox` and `tool-bash` carry `disabled: !!js process.platform === 'win32'`, and their twins `pwsh-sandbox` and `tool-pwsh` mount on win32 only with the inverted expression. The permission modes stay common across platforms, but process-sandbox guarantees follow the platform capabilities above: Windows applies the file-effect policy through the Windows ACL restricted-token runner (`dsh-sandbox-local` → `@deepseek-ai/dsh-sandbox-windows-acl`) subject to those partial-enforcement and extra-root limits, and `fs-sandbox` keeps fencing `ctx.fs` writes — mounting `dsh-fs-local` alongside it would double-register `ctx.fs` and fail the load.
 
 ### Source map
 

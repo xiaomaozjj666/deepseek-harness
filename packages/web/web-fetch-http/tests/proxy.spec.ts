@@ -21,10 +21,10 @@ let proxyUrl: string
 let originUrl: string
 
 /**
- * The target for every assertion about a tunnelled hop. Loopback cannot serve: no policy routes
- * this machine through a proxy. The host never resolves; the proxy answers the absolute-form request.
+ * The target for every assertion about a tunnelled hop. The public literal passes preflight without
+ * DNS; only the loopback proxy is contacted, and it answers the absolute-form request.
  */
-const proxyTarget = 'http://origin.test/page'
+const proxyTarget = 'http://8.8.8.8/page'
 let disposeProxy: (() => Promise<void>) | undefined
 
 function listen(server: Server): Promise<AddressInfo> {
@@ -78,13 +78,12 @@ describe('fetching through a proxy', () => {
     expect(proxied).toEqual([proxyTarget])
   })
 
-  it('connects directly to a host the policy does not proxy', async () => {
-    // A resolved policy never routes loopback through a proxy.
+  it('rejects a private destination even when the proxy policy bypasses it', async () => {
+    // A resolved policy never routes loopback through a proxy; SSRF preflight still runs first.
     disposeProxy = await installProxy()
 
-    const result = await new HttpFetchProvider(limits).fetch({ url: originUrl })
-
-    expect(result.body.content).toBe('direct')
+    await expect(new HttpFetchProvider(limits).fetch({ url: originUrl }))
+      .rejects.toThrow(expect.objectContaining({ code: 'WEB_BLOCKED_URL' }))
     expect(proxied).toEqual([])
   })
 

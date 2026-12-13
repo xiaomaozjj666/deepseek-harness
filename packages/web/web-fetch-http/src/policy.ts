@@ -8,6 +8,7 @@
  */
 
 import { WebError } from '@deepseek-ai/dsh-web'
+import ipaddr from 'ipaddr.js'
 
 /** Maximum accepted request URL length enforced by the fetch provider. */
 export const WEB_FETCH_MAX_URL_LENGTH = 2048
@@ -52,6 +53,27 @@ export function validateFetchUrl(input: string): URL {
     throw new WebError(`URL exceeds the maximum length of ${WEB_FETCH_MAX_URL_LENGTH}`, 'WEB_INVALID_URL')
   }
   return parseFetchUrl(input)
+}
+
+/**
+ * Require a concrete destination address to be globally routable unicast.
+ * IPv4-mapped IPv6 addresses are classified as their IPv4 destination, so
+ * mapped loopback, private, link-local, and metadata addresses stay blocked.
+ *
+ * @param address - one literal or DNS-returned IP address.
+ * @returns nothing; throws `WEB_BLOCKED_URL` for every non-public address.
+ */
+export function assertPublicFetchAddress(address: string): void {
+  let parsed: ipaddr.IPv4 | ipaddr.IPv6
+  try {
+    parsed = ipaddr.parse(address)
+  } catch (error: unknown) {
+    throw new WebError(`invalid destination address "${address}"`, 'WEB_BLOCKED_URL', { cause: error })
+  }
+  const normalized = parsed instanceof ipaddr.IPv6 && parsed.isIPv4MappedAddress() ? parsed.toIPv4Address() : parsed
+  if (normalized.range() !== 'unicast') {
+    throw new WebError(`destination address "${address}" is not publicly routable`, 'WEB_BLOCKED_URL')
+  }
 }
 
 /**

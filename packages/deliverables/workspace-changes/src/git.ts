@@ -145,7 +145,8 @@ export async function locateGitWorkspace(
  * not ignored ones, as a tree object through a private index seeded from the
  * repository's index. New blobs and the tree land in the private object store;
  * the repository's index, object store, work tree, and refs stay unchanged,
- * and an in-progress merge keeps its unmerged entries.
+ * an in-progress merge keeps its unmerged entries, and configured clean/process
+ * filter commands never execute on the Host.
  * @param git - command runner.
  * @param workspace - addressed repository.
  * @param signal - cancellation.
@@ -160,9 +161,21 @@ export async function snapshotTree(git: GitRunner, workspace: GitWorkspace, sign
       if (!isMissing(error)) throw error
     })
     const env = { ...workspace.env, GIT_INDEX_FILE: index }
+    // Repository and user filter commands are host code, not snapshot input. Enumerate both
+    // filter protocols and override each with an empty command at command scope.
+    const filterConfig = await git.run([
+      'config', '--null', '--name-only', '--get-regexp', String.raw`^filter\..*\.(clean|process)$`,
+    ], { cwd: workspace.root, env, signal })
+    // --get-regexp uses exit 1 for an empty result, which is the usual no-filter case.
+    const configured = ok(filterConfig.exitCode === 1 ? { ...filterConfig, exitCode: 0 } : filterConfig, 'git config').stdout
+    const drivers = new Set(configured.split('\0').filter(key => key.length > 0)
+      .map(key => key.slice('filter.'.length, key.lastIndexOf('.'))))
+    const noFilters = [...drivers].flatMap(driver => [
+      '-c', `filter.${driver}.clean=`, '-c', `filter.${driver}.process=`,
+    ])
     // `--ignore-errors` skips unreadable files and reports them through exit code 1; the index is still complete.
     const pathspec = workspace.excludes.length === 0 ? [] : ['--', '.', ...workspace.excludes.map(path => `:(exclude)${path}`)]
-    const added = await git.run(['add', '--all', '--ignore-errors', ...pathspec], { cwd: workspace.root, env, signal })
+    const added = await git.run([...noFilters, 'add', '--all', '--ignore-errors', ...pathspec], { cwd: workspace.root, env, signal })
     /* v8 ignore next -- git reports a skipped unreadable file only on hosts whose permissions the tests can revoke. */
     if (added.exitCode !== 1) ok(added, `git add in ${workspace.root}`)
     return ok(await git.run(['write-tree'], { cwd: workspace.root, env, signal }), 'git write-tree').stdout.trim()

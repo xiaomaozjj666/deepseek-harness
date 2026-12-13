@@ -1,6 +1,8 @@
 /**
- * Bounded HTTP(S) retrieval for `ctx.web`: validates URLs, follows only same-origin redirects,
- * enforces time and size limits, classifies and decodes text, and leaves presentation to
+ * Bounded HTTP(S) retrieval for `ctx.web`: validates URLs, admits only public
+ * destination addresses, pins direct connections to each hop's validated DNS
+ * answers, follows only same-origin redirects, enforces time and size limits,
+ * classifies and decodes text, and leaves presentation to
  * `@deepseek-ai/dsh-tool-web`. Requests carry no browser cookies
  * or ambient credentials.
  * @module @deepseek-ai/dsh-web-fetch-http/provider
@@ -9,8 +11,11 @@
 import { WebError } from '@deepseek-ai/dsh-web'
 import type { WebFetchBody, WebFetchProvider, WebFetchRequest, WebFetchResult } from '@deepseek-ai/dsh-web'
 import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import type { Response } from 'undici'
-import { classifyContentType, decoderForCharset, isSameOrigin, parseCharset, validateFetchUrl } from './policy.ts'
+import { proxyRouteFor } from '@deepseek-ai/dsh-http-proxy'
+import type { LookupAddress } from 'node:dns'
+import type { LookupFunction } from 'node:net'
+import type { Dispatcher, Response } from 'undici'
+import { assertPublicFetchAddress, classifyContentType, decoderForCharset, isSameOrigin, parseCharset, validateFetchUrl } from './policy.ts'
 
 /** Resolved provider limits (the plugin's schemastery Config supplies defaults). */
 export interface HttpFetchLimits {
@@ -56,60 +61,108 @@ export class HttpFetchProvider implements WebFetchProvider {
     let redirectsFollowed = 0
 
     for (;;) {
-      const response = await this.requestOnce(currentUrl, signal)
-      if (isRedirectStatus(response.status)) {
-        // Enforce the redirect budget before validating the next hop.
-        if (redirectsFollowed >= this.limits.maxRedirects) {
-          await response.body?.cancel()
-          throw new WebError(`exceeded the maximum of ${this.limits.maxRedirects} redirects`, 'WEB_REDIRECT_BLOCKED')
-        }
-        const location = response.headers.get('location')
-        if (location === null) {
-          // A redirect status with no Location is not a usable resource. Cancel
-          // the (possibly streaming) body before throwing so no socket leaks.
-          await response.body?.cancel()
-          throw new WebError(`redirect response (HTTP ${response.status}) without a Location header`, 'WEB_PROVIDER_ERROR')
-        }
-        const target = resolveRedirect(location, currentUrl)
-        // Re-validate the target against the same transport hygiene a direct request gets: a
-        // redirect must not be a back door to a credentialed, non-http(s), or over-long URL
-        // that validateFetchUrl would reject.
-        let validatedTarget: URL
-        try {
-          validatedTarget = validateFetchUrl(target.toString())
-          if (!isSameOrigin(validatedTarget, currentUrl)) {
-            throw new WebError(
-              `cross-origin redirect to ${validatedTarget.origin} is not followed automatically; retry against that URL directly`,
-              'WEB_REDIRECT_BLOCKED',
-            )
+      const { response, close } = await this.requestOnce(currentUrl, signal)
+      try {
+        if (isRedirectStatus(response.status)) {
+          // Enforce the redirect budget before validating the next hop.
+          if (redirectsFollowed >= this.limits.maxRedirects) {
+            await response.body?.cancel()
+            throw new WebError(`exceeded the maximum of ${this.limits.maxRedirects} redirects`, 'WEB_REDIRECT_BLOCKED')
           }
-        } catch (error: unknown) {
+          const location = response.headers.get('location')
+          if (location === null) {
+            // A redirect status with no Location is not a usable resource. Cancel
+            // the (possibly streaming) body before throwing so no socket leaks.
+            await response.body?.cancel()
+            throw new WebError(`redirect response (HTTP ${response.status}) without a Location header`, 'WEB_PROVIDER_ERROR')
+          }
+          const target = resolveRedirect(location, currentUrl)
+          // Re-validate the target against the same transport hygiene a direct request gets: a
+          // redirect must not be a back door to a credentialed, non-http(s), or over-long URL
+          // that validateFetchUrl would reject.
+          let validatedTarget: URL
+          try {
+            validatedTarget = validateFetchUrl(target.toString())
+            if (!isSameOrigin(validatedTarget, currentUrl)) {
+              throw new WebError(
+                `cross-origin redirect to ${validatedTarget.origin} is not followed automatically; retry against that URL directly`,
+                'WEB_REDIRECT_BLOCKED',
+              )
+            }
+          } catch (error: unknown) {
+            await response.body?.cancel()
+            throw error
+          }
           await response.body?.cancel()
-          throw error
+          currentUrl = validatedTarget
+          redirectsFollowed++
+          continue
         }
-        await response.body?.cancel()
-        currentUrl = validatedTarget
-        redirectsFollowed++
-        continue
-      }
 
-      return await this.readBody(response, currentUrl, signal)
+        return await this.readBody(response, currentUrl, signal)
+      } finally {
+        await close?.()
+      }
     }
   }
 
-  /** Send one GET through the process-wide dispatcher, which applies the installed proxy policy. */
-  private async requestOnce(url: URL, signal: AbortSignal): Promise<Response> {
+  /** Resolve and validate one hop, then send it through a pinned direct transport or the installed proxy. */
+  private async requestOnce(
+    url: URL, signal: AbortSignal,
+  ): Promise<{ response: Response; close: (() => Promise<void>) | undefined }> {
     const headers = {
       'user-agent': this.limits.userAgent,
       'accept': 'text/html,application/xhtml+xml,text/*;q=0.9,application/json;q=0.8',
     }
+    let owned: Dispatcher | undefined
     try {
+      const addresses = await this.resolvePublicAddresses(url)
+      const route = proxyRouteFor(url)
+      const dispatcher = route.proxied ? route.dispatcher : await this.createDirectDispatcher(addresses)
+      owned = route.proxied ? undefined : dispatcher
       // Keep the Node-only transport out of browser-worker startup; a real request loads it here.
       const { fetch } = await import('undici')
-      return await fetch(url, { method: 'GET', redirect: 'manual', headers, signal })
+      const response = await fetch(url, { method: 'GET', redirect: 'manual', headers, signal, dispatcher })
+      return { response, close: route.proxied ? undefined : () => dispatcher.close() }
     } catch (error: unknown) {
+      await owned?.close()
       throw translateAbortOrNetwork(error, signal)
     }
+  }
+
+  /**
+   * Resolve a hostname for the public-address preflight.
+   * @param hostname - URL hostname without IPv6 brackets.
+   * @returns every address the system resolver returned.
+   */
+  protected async resolveAddresses(hostname: string): Promise<LookupAddress[]> {
+    const { lookup } = await import('node:dns/promises')
+    return await lookup(hostname, { all: true, order: 'verbatim' })
+  }
+
+  /**
+   * Create a direct transport whose sockets can only use the validated addresses.
+   * @param addresses - addresses admitted by the public-address preflight.
+   * @returns a caller-owned dispatcher closed after the response settles.
+   */
+  protected async createDirectDispatcher(addresses: LookupAddress[]): Promise<Dispatcher> {
+    const { Agent } = await import('undici')
+    return new Agent({ connect: { lookup: pinnedLookup(addresses) } })
+  }
+
+  /** Validate every literal or resolved address before any HTTP connection. */
+  private async resolvePublicAddresses(url: URL): Promise<LookupAddress[]> {
+    const hostname = url.hostname.startsWith('[') ? url.hostname.slice(1, -1) : url.hostname
+    const { isIP } = await import('node:net')
+    const literalFamily = isIP(hostname)
+    if (literalFamily !== 0) {
+      assertPublicFetchAddress(hostname)
+      return [{ address: hostname, family: literalFamily }]
+    }
+    const addresses = await this.resolveAddresses(hostname)
+    if (addresses.length === 0) throw new WebError(`destination "${hostname}" resolved no addresses`, 'WEB_PROVIDER_ERROR')
+    for (const { address } of addresses) assertPublicFetchAddress(address)
+    return addresses
   }
 
   /** Read, byte-cap, classify, and decode the final response body. */
@@ -215,6 +268,23 @@ export class HttpFetchProvider implements WebFetchProvider {
   }
 }
 
+/** A socket lookup closed over the addresses admitted for one request hop. */
+function pinnedLookup(addresses: LookupAddress[]): LookupFunction {
+  return (_hostname, options, callback) => {
+    const candidates = options.family === 4 || options.family === 6
+      ? addresses.filter(({ family }) => family === options.family)
+      : addresses
+    const selected = candidates[0]
+    if (selected === undefined) {
+      callback(new Error('no validated address matches the requested IP family'), [])
+    } else if (options.all) {
+      callback(null, candidates)
+    } else {
+      callback(null, selected.address, selected.family)
+    }
+  }
+}
+
 /** HTTP redirect status codes that carry a `Location`. */
 function isRedirectStatus(status: number): boolean {
   return status === 301 || status === 302 || status === 303 || status === 307 || status === 308
@@ -244,5 +314,6 @@ function translateAbortOrNetwork(error: unknown, signal: AbortSignal): WebError 
   const timeout = timeoutOf(signal, 'WEB_FETCH_TIMEOUT')
   if (timeout !== undefined) return new WebError('web fetch timed out', 'WEB_FETCH_TIMEOUT', { cause: timeout })
   if (signal.aborted) return new WebError('web fetch aborted', 'WEB_ABORTED', { cause: error })
+  if (error instanceof WebError) return error
   return new WebError(`web fetch failed: ${String(error)}`, 'WEB_PROVIDER_ERROR', { cause: error })
 }

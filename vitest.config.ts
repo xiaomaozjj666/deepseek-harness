@@ -158,11 +158,11 @@ if (coveragePartitionRaw !== undefined && coveragePartitionRaw !== '' && coverag
 }
 const coveragePartitionMode = coveragePartitionRaw === '1'
 
-// Lanes on shared hosts raise the per-test, hook, and expect.poll defaults
-// together through DSH_COVERAGE_TEST_TIMEOUT_MS; it lands in each inline
-// project below because CLI flags do not reach them (coverageTestTimeoutOptions
-// owns the rule and its reach).
-const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV])
+// A bare full-inventory run gets the same 90-second budget as the shared-host
+// lanes; an explicit environment value still replaces it. The option lands in
+// each inline project below because CLI flags do not reach them
+// (coverageTestTimeoutOptions owns the rule and its reach).
+const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV] ?? '90000')
 // Outside CI, forks follow the local worker budget; CI keeps Vitest's own default for its runner.
 const localWorkerBudget = process.env.CI === 'true' ? {} : { maxWorkers: defaultParallelism(process.env, undefined, LOCAL_TEST_PARALLELISM_CAP) }
 
@@ -399,9 +399,9 @@ export default defineConfig({
         'packages/client/ui-settings-models/src/client/welcome-store.ts',
         'packages/extensions/*/src/**/*.ts',
         'packages/extensions/*/src/**/*.tsx',
-        // Typert correctness is checked by its uninstrumented suites,
-        // including compiler fixtures and byte-for-byte catalog reproduction.
-        'packages/typert/*/src/**/*.{ts,tsx}',
+        // Typert compiler fixtures stay uninstrumented except for the Cordis
+        // catalog's enabled positive and negative contract suite.
+        'packages/typert/*/src/**/!(cordis-catalog).{ts,tsx}',
         // Experimental webworker-runtime is outside the coverage requirement
         // by decision: its correctness signal is its uninstrumented suite and
         // the packer's end-to-end image spec.

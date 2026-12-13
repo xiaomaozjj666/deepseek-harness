@@ -30,6 +30,7 @@ export type Mode =
   | 'ci-windows-blocking'
   | 'ci-windows-complete'
   | 'ci-windows-observational-ready'
+  | 'ci-windows-built-smoke-ready'
   | 'node-compat'
   | 'check-all'
   | 'hygiene'
@@ -166,6 +167,7 @@ function parseMode(raw: string | undefined): Mode {
     case 'ci-windows-blocking':
     case 'ci-windows-complete':
     case 'ci-windows-observational-ready':
+    case 'ci-windows-built-smoke-ready':
     case 'node-compat':
     case 'check-all':
     case 'hygiene':
@@ -175,7 +177,7 @@ function parseMode(raw: string | undefined): Mode {
       return raw
     default:
       throw new Error(
-        `run-gates: expected mode ci-primary | ci-linux-primary | ci-static | ci-lint-contracts-ready | ci-coverage | ci-unit | ci-bench | ci-snapshot | ci-artifacts | ci-consumers | ci-windows-blocking | ci-windows-complete | ci-windows-observational-ready | node-compat | check-all | hygiene | doc-sync | doc-quick | i18n, got ${JSON.stringify(raw)}.`,
+        `run-gates: expected mode ci-primary | ci-linux-primary | ci-static | ci-lint-contracts-ready | ci-coverage | ci-unit | ci-bench | ci-snapshot | ci-artifacts | ci-consumers | ci-windows-blocking | ci-windows-complete | ci-windows-observational-ready | ci-windows-built-smoke-ready | node-compat | check-all | hygiene | doc-sync | doc-quick | i18n, got ${JSON.stringify(raw)}.`,
       )
   }
 }
@@ -334,10 +336,18 @@ export function gatesForMode(selected: Mode): Gate[] {
       return ciWindowsBlockingGates()
     case 'ci-windows-complete':
       return ciWindowsCompleteGates()
+    case 'ci-windows-built-smoke-ready':
+      return ciWindowsObservationalGates()
+        .filter(gate => gate.id === 'electron-install' || gate.id === 'built-bin-smoke')
+        .map(gate => ({
+          ...gate,
+          ...gate.needs === undefined ? {} : { needs: gate.needs.filter(id => id !== 'build') },
+          after: [],
+        }))
     case 'ci-windows-observational-ready':
       // The caller owns the successful workspace build; all diagnostics remain.
       return ciWindowsObservationalGates()
-        .filter(gate => gate.id !== 'build')
+        .filter(gate => !['build', 'electron-install', 'built-bin-smoke'].includes(gate.id))
         .map(gate => ({
           ...gate,
           ...gate.needs === undefined ? {} : { needs: gate.needs.filter(id => id !== 'build') },
@@ -612,7 +622,7 @@ function ciWindowsCompleteGates(): Gate[] {
     .filter(gate => gate.id !== 'build' && gate.id !== 'docs-site-build' && gate.id !== 'electron-install')
     .map(gate => ({
       ...gate,
-      allowFailure: true,
+      allowFailure: gate.id !== 'built-bin-smoke',
       after: [...new Set([
         ...coverageAfter,
         ...(gate.after ?? []).map(id => id === 'docs-site-build' ? 'windows-site' : id),
