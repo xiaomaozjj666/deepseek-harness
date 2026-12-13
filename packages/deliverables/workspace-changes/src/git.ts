@@ -140,6 +140,43 @@ export async function locateGitWorkspace(
   return { root, gitDir, scratch: directory, env, excludes }
 }
 
+const FILTER_ATTRIBUTES = ['clean', 'smudge', 'process', 'required'] as const
+
+/**
+ * Build the `GIT_CONFIG_*` overrides that disable every configured filter
+ * driver for one command without mutating repository configuration.
+ */
+async function disableFilterEnv(
+  git: GitRunner,
+  workspace: GitWorkspace,
+  env: Readonly<Record<string, string>>,
+  signal: AbortSignal,
+): Promise<Record<string, string>> {
+  const result = await git.run([
+    'config', '--null', '--name-only', '--get-regexp', String.raw`^filter\.`,
+  ], { cwd: workspace.root, env, signal })
+  // --get-regexp exits 1 when no filter key is configured.
+  if (result.exitCode !== 0 && result.exitCode !== 1) ok(result, 'git config')
+  if (result.truncated) throw new Error('git config filter list exceeded the configured cap')
+  const drivers = new Set<string>()
+  for (const key of result.stdout.split('\0')) {
+    const separator = key.lastIndexOf('.')
+    if (separator > 'filter.'.length && (FILTER_ATTRIBUTES as readonly string[]).includes(key.slice(separator + 1))) {
+      drivers.add(key.slice('filter.'.length, separator))
+    }
+  }
+  const overrides: Record<string, string> = { GIT_CONFIG_COUNT: String(drivers.size * FILTER_ATTRIBUTES.length) }
+  let index = 0
+  for (const driver of drivers) {
+    for (const attribute of FILTER_ATTRIBUTES) {
+      overrides[`GIT_CONFIG_KEY_${index}`] = `filter.${driver}.${attribute}`
+      overrides[`GIT_CONFIG_VALUE_${index}`] = attribute === 'required' ? 'false' : ''
+      index++
+    }
+  }
+  return overrides
+}
+
 /**
  * Write the complete work tree, including untracked and modified files but
  * not ignored ones, as a tree object through a private index seeded from the
@@ -161,21 +198,14 @@ export async function snapshotTree(git: GitRunner, workspace: GitWorkspace, sign
       if (!isMissing(error)) throw error
     })
     const env = { ...workspace.env, GIT_INDEX_FILE: index }
-    // Repository and user filter commands are host code, not snapshot input. Enumerate both
-    // filter protocols and override each with an empty command at command scope.
-    const filterConfig = await git.run([
-      'config', '--null', '--name-only', '--get-regexp', String.raw`^filter\..*\.(clean|process)$`,
-    ], { cwd: workspace.root, env, signal })
-    // --get-regexp uses exit 1 for an empty result, which is the usual no-filter case.
-    const configured = ok(filterConfig.exitCode === 1 ? { ...filterConfig, exitCode: 0 } : filterConfig, 'git config').stdout
-    const drivers = new Set(configured.split('\0').filter(key => key.length > 0)
-      .map(key => key.slice('filter.'.length, key.lastIndexOf('.'))))
-    const noFilters = [...drivers].flatMap(driver => [
-      '-c', `filter.${driver}.clean=`, '-c', `filter.${driver}.process=`,
-    ])
+    // Repository and user filter commands are host code, not snapshot input. Enumerate all
+    // configured drivers and suppress every protocol plus `required` via `GIT_CONFIG_*`.
+    const filterEnv = await disableFilterEnv(git, workspace, env, signal)
     // `--ignore-errors` skips unreadable files and reports them through exit code 1; the index is still complete.
     const pathspec = workspace.excludes.length === 0 ? [] : ['--', '.', ...workspace.excludes.map(path => `:(exclude)${path}`)]
-    const added = await git.run([...noFilters, 'add', '--all', '--ignore-errors', ...pathspec], { cwd: workspace.root, env, signal })
+    const added = await git.run(['add', '--all', '--ignore-errors', ...pathspec], {
+      cwd: workspace.root, env: { ...env, ...filterEnv }, signal,
+    })
     /* v8 ignore next -- git reports a skipped unreadable file only on hosts whose permissions the tests can revoke. */
     if (added.exitCode !== 1) ok(added, `git add in ${workspace.root}`)
     return ok(await git.run(['write-tree'], { cwd: workspace.root, env, signal }), 'git write-tree').stdout.trim()

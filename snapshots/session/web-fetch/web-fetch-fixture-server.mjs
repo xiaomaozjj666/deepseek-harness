@@ -36,6 +36,17 @@ const LIMITS = {
   userAgent: 'deepseek-harness-snapshot/1.0',
 }
 
+/** Real HTTP fetch provider carrying admitted snapshot URLs to the local loopback server. */
+class LoopbackSnapshotFetchProvider extends HttpFetchProvider {
+  async resolveAddresses() {
+    return [{ address: '8.8.8.8', family: 4 }]
+  }
+
+  createDirectDispatcher() {
+    return super.createDirectDispatcher([{ address: '127.0.0.1', family: 4 }])
+  }
+}
+
 /**
  * Register the deterministic provider and start its loopback server.
  * @param ctx - Cordis context; the effect disposes the server with the fiber.
@@ -45,7 +56,7 @@ export async function apply(ctx) {
   let transportUrl
   let startupError
 
-  const provider = new HttpFetchProvider(LIMITS)
+  const provider = new LoopbackSnapshotFetchProvider(LIMITS)
   const unregister = ctx.web.registerFetchProvider({
     id: provider.id,
     available: () => provider.available(),
@@ -71,7 +82,6 @@ export async function apply(ctx) {
       },
       onListening: (address) => {
         transportUrl = new URL(RECORDED_URL)
-        transportUrl.hostname = '127.0.0.1'
         transportUrl.port = String(address.port)
         readiness.resolve(undefined)
       },

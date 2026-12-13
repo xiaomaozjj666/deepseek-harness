@@ -11,6 +11,7 @@ import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
+import type { LookupAddress } from 'node:dns'
 import { AddressInfo } from 'node:net'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -41,11 +42,22 @@ let ctx: Context
 const BODY = 'X'.repeat(4000) // formatted result is well over the policy cap
 const MAX_INLINE_TOKENS = 250 // leaves room for a head/tail preview beside the notice
 
+/** Real HTTP fetch provider carrying admitted public hostnames to a disposable loopback fixture server. */
+class LoopbackHttpFetchProvider extends WebFetchLocal.HttpFetchProvider {
+  protected override resolveAddresses(_hostname: string): Promise<LookupAddress[]> {
+    return Promise.resolve([{ address: '8.8.8.8', family: 4 }])
+  }
+
+  protected override createDirectDispatcher(_addresses: LookupAddress[]) {
+    return super.createDirectDispatcher([{ address: '127.0.0.1', family: 4 }])
+  }
+}
+
 beforeEach(async () => {
   handler = (_req, res) => { res.writeHead(200, { 'content-type': 'text/plain' }); res.end(BODY) }
   server = createServer((req, res) => { handler(req, res) })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
-  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+  base = `http://public.test:${(server.address() as AddressInfo).port}`
   spillRoot = mkdtempSync(join(tmpdir(), 'dsh-spill-web-'))
 
   ctx = new Context()
@@ -55,7 +67,13 @@ beforeEach(async () => {
   await ctx.plugin(WebRuntime, { fetchProvider: WebFetchLocal.LOCAL_FETCH_PROVIDER_ID })
   // Provider cap generous so the tool returns a large formatted result; the
   // policy cap is what triggers the spill (the Agent Note's separation of concerns).
-  await ctx.plugin(WebFetchLocal, { maxBodyChars: 500_000 })
+  ctx.web.registerFetchProvider(new LoopbackHttpFetchProvider({
+    maxResponseBytes: 5_000_000,
+    maxBodyChars: 500_000,
+    timeoutMs: 30_000,
+    maxRedirects: 5,
+    userAgent: WebFetchLocal.DEFAULT_USER_AGENT,
+  }))
   await ctx.plugin(LocalSpillStore, { root: spillRoot })
   await ctx.plugin(SpillPolicy, { maxInlineTokens: MAX_INLINE_TOKENS })
   await ctx.plugin(ToolWeb)

@@ -70,9 +70,11 @@ describe('snapshots and diffs', () => {
       'process.stdin.pipe(process.stdout)',
       '',
     ].join('\n'))
-    await writeFile(join(cwd, '.gitattributes'), 'payload.txt filter=evil\n')
+    await writeFile(join(cwd, '.gitattributes'), 'payload.txt filter=evil=driver\n')
     await writeFile(join(cwd, 'payload.txt'), 'unchanged\n')
-    git(cwd, 'config', `filter.evil.${kind}`, `node filter.cjs ${marker}`)
+    git(cwd, 'config', `filter.evil=driver.${kind}`, `node filter.cjs ${marker}`)
+    git(cwd, 'config', 'filter.evil=driver.required', 'true')
+    git(cwd, 'config', 'filter.evil=driver.unused', 'preserved')
     const { git: runnerGit } = await runner()
     const workspace = (await locateGitWorkspace(
       runnerGit, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal,
@@ -80,6 +82,29 @@ describe('snapshots and diffs', () => {
 
     await expect(snapshotTree(runnerGit, workspace, signal)).resolves.toMatch(/^[0-9a-f]{40,64}$/)
     await expect(readFile(join(cwd, marker), 'utf8')).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
+  it('handles repositories with no configured filters, invalid config, and truncated filter lists', async () => {
+    const cwd = await scratchDir('dsh-git-filter-edges-', cleanups)
+    git(cwd, 'init', '-q', '-b', 'main')
+    await writeFile(join(cwd, 'plain.txt'), 'plain\n')
+    const { git: runnerGit } = await runner()
+    const workspace = (await locateGitWorkspace(
+      runnerGit, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal,
+    ))!
+    // Force empty filter query (git config exit 1) even on hosts whose /etc/gitconfig defines filter.lfs.
+    vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1')
+    vi.stubEnv('GIT_CONFIG_GLOBAL', '')
+    try {
+      await expect(snapshotTree(runnerGit, workspace, signal)).resolves.toMatch(/^[0-9a-f]{40,64}$/)
+    } finally {
+      vi.unstubAllEnvs()
+    }
+    git(cwd, 'config', `filter.${'long-driver-'.repeat(8)}.clean`, 'echo nope')
+    const { git: tiny } = await runner({ timeoutMs: 30_000, outputMaxBytes: 16 })
+    await expect(snapshotTree(tiny, workspace, signal)).rejects.toThrow('exceeded')
+    await writeFile(join(cwd, '.git', 'config'), '[invalid configuration\n')
+    await expect(snapshotTree(runnerGit, workspace, signal)).rejects.toThrow('git config failed')
   })
 
   it('snapshots a repository whose index holds unmerged entries without touching that index', async () => {

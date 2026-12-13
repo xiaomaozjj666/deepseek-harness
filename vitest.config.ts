@@ -399,9 +399,10 @@ export default defineConfig({
         'packages/client/ui-settings-models/src/client/welcome-store.ts',
         'packages/extensions/*/src/**/*.ts',
         'packages/extensions/*/src/**/*.tsx',
-        // Typert compiler fixtures stay uninstrumented except for the Cordis
-        // catalog's enabled positive and negative contract suite.
-        'packages/typert/*/src/**/!(cordis-catalog).{ts,tsx}',
+        // Typert correctness is checked by its uninstrumented suites
+        // (coverage-exempt-heavy), including compiler fixtures and the enabled
+        // Cordis catalog positive and negative contract suite.
+        'packages/typert/*/src/**/*.{ts,tsx}',
         // Experimental webworker-runtime is outside the coverage requirement
         // by decision: its correctness signal is its uninstrumented suite and
         // the packer's end-to-end image spec.

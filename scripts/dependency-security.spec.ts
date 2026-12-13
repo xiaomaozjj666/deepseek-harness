@@ -24,12 +24,12 @@ it('keeps the archive parser and production overrides on patched releases', () =
   expect(generatorManifest.dependencies.tar).toBe('^8.1.8')
   expect(workspace.overrides.tar).toBeUndefined()
   expect(workspace.overrides).toMatchObject({
-    fflate: '0.8.4',
     'cross-spawn': '7.1.2',
     '@earendil-works/pi-coding-agent>minimatch': '11.0.12',
     'exceljs>unzipper': '0.12.5',
     '@lexical/headless>happy-dom': '21.0.4',
   })
+  expect(workspace.overrides.fflate).toBeUndefined()
   expect(dependabot).not.toContain('dependency-name: "tar"')
   const lockfile = readFileSync(resolve(root, 'pnpm-lock.yaml'), 'utf8')
   expect(lockfile).toContain('tar@8.1.8:')

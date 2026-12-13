@@ -270,8 +270,12 @@ export class HttpFetchProvider implements WebFetchProvider {
   }
 }
 
-/** A socket lookup closed over the addresses admitted for one request hop. */
-function pinnedLookup(addresses: LookupAddress[]): LookupFunction {
+/**
+ * Create a socket lookup closed over the addresses admitted for one request hop.
+ * @param addresses - validated public addresses resolved during preflight.
+ * @returns a Node `LookupFunction` returning only those validated addresses.
+ */
+export function pinnedLookup(addresses: LookupAddress[]): LookupFunction {
   return (_hostname, options, callback) => {
     const candidates = options.family === 4 || options.family === 6
       ? addresses.filter(({ family }) => family === options.family)

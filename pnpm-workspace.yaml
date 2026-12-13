@@ -30,9 +30,9 @@ overrides:
   # registry from the installed manifests and cannot satisfy an exact pin.
   qs: '6.16.1'
   ip-address: '10.7.4'
-  # Production advisories in exact-pinned upstream dependencies. The replacements
-  # retain their module APIs and support the workspace Node >=24.9 floor.
-  fflate: '0.8.4'
+  # Production advisories in exact-pinned upstream dependencies outside the
+  # published @deepseek-ai/dsh closure (whose install-layout gate rebuilds a
+  # registry from installed manifests).
   cross-spawn: '7.1.2'
   '@earendil-works/pi-coding-agent>minimatch': '11.0.12'
   # Dev-only transitive advisories whose patched releases already live in the lockfile.

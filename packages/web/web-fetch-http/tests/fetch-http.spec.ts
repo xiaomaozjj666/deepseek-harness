@@ -7,6 +7,7 @@ import WebRuntime from '@deepseek-ai/dsh-web'
 import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@deepseek-ai/dsh-web-fetch-http'
 import type { HttpFetchLimits } from '@deepseek-ai/dsh-web-fetch-http'
 import * as fetchPlugin from '@deepseek-ai/dsh-web-fetch-http'
+import { pinnedLookup } from '../src/provider.ts'
 import {
   assertPublicFetchAddress,
   classifyContentType,
@@ -114,6 +115,35 @@ describe('policy helpers', () => {
     } finally {
       await dispatcher.close()
     }
+  })
+
+  it('pinnedLookup filters by IP family, serves single or all answers, and rejects mismatched families', () => {
+    const lookup = pinnedLookup([
+      { address: '8.8.8.8', family: 4 },
+      { address: '2001:4860:4860::8888', family: 6 },
+    ])
+    const singleV4: unknown[] = []
+    lookup('public.test', { family: 4 }, (...args) => { singleV4.push(args) })
+    expect(singleV4).toEqual([[null, '8.8.8.8', 4]])
+
+    const allV6: unknown[] = []
+    lookup('public.test', { family: 6, all: true }, (...args) => { allV6.push(args) })
+    expect(allV6).toEqual([[null, [{ address: '2001:4860:4860::8888', family: 6 }]]])
+
+    const anySingle: unknown[] = []
+    lookup('public.test', {}, (...args) => { anySingle.push(args) })
+    expect(anySingle).toEqual([[null, '8.8.8.8', 4]])
+
+    const v4Only = pinnedLookup([{ address: '8.8.8.8', family: 4 }])
+    const missing: unknown[] = []
+    v4Only('public.test', { family: 6 }, (...args) => { missing.push(args) })
+    expect(missing).toHaveLength(1)
+    expect((missing[0] as [Error, unknown[]])[0].message).toContain('no validated address matches')
+  })
+
+  it('rejects localhost resolved through the real system DNS resolver', async () => {
+    const real = new HttpFetchProvider(limits)
+    await expect(real.fetch({ url: 'http://localhost/' })).rejects.toMatchObject({ code: 'WEB_BLOCKED_URL' })
   })
 
   it('classifies content types', () => {
