@@ -199,16 +199,17 @@ export async function snapshotTree(git: GitRunner, workspace: GitWorkspace, sign
     })
     const env = { ...workspace.env, GIT_INDEX_FILE: index }
     // Repository and user filter commands are host code, not snapshot input. Enumerate all
-    // configured drivers and suppress every protocol plus `required` via `GIT_CONFIG_*`.
-    const filterEnv = await disableFilterEnv(git, workspace, env, signal)
+    // configured drivers and suppress every protocol plus `required` via `GIT_CONFIG_*` on
+    // both `add` and `write-tree` (`write-tree` re-hashes racily clean index entries).
+    const snapshotEnv = { ...env, ...await disableFilterEnv(git, workspace, env, signal) }
     // `--ignore-errors` skips unreadable files and reports them through exit code 1; the index is still complete.
     const pathspec = workspace.excludes.length === 0 ? [] : ['--', '.', ...workspace.excludes.map(path => `:(exclude)${path}`)]
     const added = await git.run(['add', '--all', '--ignore-errors', ...pathspec], {
-      cwd: workspace.root, env: { ...env, ...filterEnv }, signal,
+      cwd: workspace.root, env: snapshotEnv, signal,
     })
     /* v8 ignore next -- git reports a skipped unreadable file only on hosts whose permissions the tests can revoke. */
     if (added.exitCode !== 1) ok(added, `git add in ${workspace.root}`)
-    return ok(await git.run(['write-tree'], { cwd: workspace.root, env, signal }), 'git write-tree').stdout.trim()
+    return ok(await git.run(['write-tree'], { cwd: workspace.root, env: snapshotEnv, signal }), 'git write-tree').stdout.trim()
   } finally {
     await rm(scratch, { recursive: true, force: true })
   }
