@@ -35,6 +35,9 @@ overrides:
   fflate: '0.8.4'
   cross-spawn: '7.1.2'
   '@earendil-works/pi-coding-agent>minimatch': '11.0.12'
+  # Dev-only transitive advisories whose patched releases already live in the lockfile.
+  'exceljs>unzipper': '0.12.5'
+  '@lexical/headless>happy-dom': '21.0.4'
   # 4.13.16 is the first release clearing the 2026-11-13 advisories; the
   # parents' ^4 ranges admit it, so the closure stays on the patched line.
   hono: '4.13.16'

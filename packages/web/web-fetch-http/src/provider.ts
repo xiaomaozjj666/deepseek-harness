@@ -122,6 +122,7 @@ export class HttpFetchProvider implements WebFetchProvider {
       owned = route.proxied ? undefined : dispatcher
       // Keep the Node-only transport out of browser-worker startup; a real request loads it here.
       const { fetch } = await import('undici')
+      // proxy-exempt: uses proxyRouteFor(url) when proxied; direct hops pin sockets to preflight-validated public addresses.
       const response = await fetch(url, { method: 'GET', redirect: 'manual', headers, signal, dispatcher })
       return { response, close: route.proxied ? undefined : () => dispatcher.close() }
     } catch (error: unknown) {
@@ -147,6 +148,7 @@ export class HttpFetchProvider implements WebFetchProvider {
    */
   protected async createDirectDispatcher(addresses: LookupAddress[]): Promise<Dispatcher> {
     const { Agent } = await import('undici')
+    // proxy-exempt: invoked only when proxyRouteFor(url) selected a direct route; pins lookup to preflight-validated addresses.
     return new Agent({ connect: { lookup: pinnedLookup(addresses) } })
   }
 

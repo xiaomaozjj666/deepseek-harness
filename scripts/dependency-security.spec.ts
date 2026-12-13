@@ -27,7 +27,17 @@ it('keeps the archive parser and production overrides on patched releases', () =
     fflate: '0.8.4',
     'cross-spawn': '7.1.2',
     '@earendil-works/pi-coding-agent>minimatch': '11.0.12',
+    'exceljs>unzipper': '0.12.5',
+    '@lexical/headless>happy-dom': '21.0.4',
   })
   expect(dependabot).not.toContain('dependency-name: "tar"')
-  expect(readFileSync(resolve(root, 'pnpm-lock.yaml'), 'utf8')).toContain('tar@8.1.8:')
+  const lockfile = readFileSync(resolve(root, 'pnpm-lock.yaml'), 'utf8')
+  expect(lockfile).toContain('tar@8.1.8:')
+  expect(lockfile).not.toContain('unzipper@0.10.14:')
+  expect(lockfile).not.toContain('happy-dom@20.14.6:')
+  for (const workflow of ['.github/workflows/ci-python.yml', '.github/workflows/build-exe-for-python-sdk.yml', '.gitlab-ci.yml']) {
+    const content = readFileSync(resolve(root, workflow), 'utf8')
+    expect(content).not.toContain('uv==0.11.23')
+    expect(content).toContain('uv==0.13.15')
+  }
 })

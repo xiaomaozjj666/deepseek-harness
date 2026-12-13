@@ -18,6 +18,7 @@ describe('CI workflow', () => {
   it.each([
     ['ci.yml', 'DSH_CI_FAILOVER_LINUX', 'ubuntu-latest'],
     ['ci-windows.yml', 'DSH_CI_FAILOVER_WINDOWS', 'windows-latest'],
+    ['ci-python.yml', 'DSH_CI_FAILOVER_LINUX', 'ubuntu-latest'],
   ])('keeps fork pull requests off every persistent runner in %s', (file, variable, hosted) => {
     const workflow = loadWorkflow(`.github/workflows/${file}`)
     if (!isRecord(workflow.jobs)) throw new TypeError(`${file} must define jobs`)

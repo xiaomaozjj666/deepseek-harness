@@ -2,7 +2,9 @@
  * DSH_COVERAGE_TEST_TIMEOUT_MS reaches every inline Vitest project through the
  * root config (coverageTestTimeoutOptions owns the rule and why a CLI flag
  * cannot carry it). A budget below the fixture's waits must end all three
- * inside both projects; unset must keep Vitest's defaults, under which the
+ * inside both projects; unset applies the root 90-second default so the
+ * fixture's explicit 5000 ms case timeout ends the poll case; clearing the
+ * variable to an empty string keeps Vitest's defaults, under which the
  * fixture's per-test and hook waits pass and its poll ends at the 1000 ms
  * default; a malformed value must fail at config load.
  */
@@ -97,8 +99,20 @@ describe('lane test budget', () => {
     expect(status).toBe(1)
   })
 
-  it('keeps Vitest defaults when the budget is unset', { timeout: 90_000 }, () => {
+  it('applies the default 90s budget when the variable is unset', { timeout: 90_000 }, () => {
     const { status, output } = runFixture(undefined)
+
+    // 600 ms waits pass under the 90 000 ms default; expect.poll inherits that
+    // 90 000 ms budget, so the fixture's explicit 5000 ms case timeout ends it
+    // instead of Vitest's 1000 ms poll default.
+    expect(fixtureSummaries(output)).toEqual([[3, 1], [3, 1]])
+    expect(output.match(/Test timed out in 5000ms\./g)).toHaveLength(2)
+    expect(output).not.toMatch(/Matcher did not succeed in time\.|Hook timed out in/)
+    expect(status).toBe(1)
+  })
+
+  it('keeps Vitest defaults when the budget is cleared', { timeout: 90_000 }, () => {
+    const { status, output } = runFixture('')
 
     // 600 ms waits pass under the 5000 ms per-test and 10 000 ms hook defaults;
     // the poll case ends at the 1000 ms default and can only take longer
