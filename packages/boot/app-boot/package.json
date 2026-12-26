@@ -40,7 +40,7 @@
     "js-yaml": "^4.3.2",
     "node-addon-require-builtin": "^0.1.9",
     "resolve.exports": "^2.0.3",
-    "semver": "^7.8.5"
+    "semver": "^7.8.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis-plugin-group": "workspace:~",

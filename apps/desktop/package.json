@@ -50,7 +50,7 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/dsh-api-gateway": "workspace:*",
     "electron-updater": "^6.8.9",
-    "semver": "^7.8.5",
+    "semver": "^7.8.6",
     "ws": "^8.21.3"
   },
   "devDependencies": {
@@ -87,7 +87,7 @@
     "sharp": "0.35.5",
     "tencentcloud-sdk-nodejs-teo": "4.1.330",
     "typescript": "^6.0.3",
-    "vite": "^8.2.4",
+    "vite": "^8.2.6",
     "zod": "4.6.6"
   }
 }

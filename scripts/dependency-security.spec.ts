@@ -21,13 +21,24 @@ it('keeps the archive parser and production overrides on patched releases', () =
   const dependabot = readFileSync(resolve(root, '.github/dependabot.yml'), 'utf8')
 
   expect(rootManifest.devDependencies.tar).toBe('^8.1.8')
+  expect(rootManifest.devDependencies.vite).toBe('8.2.6')
+  expect(rootManifest.devDependencies.papaparse).toBe('5.7.1')
   expect(generatorManifest.dependencies.tar).toBe('^8.1.8')
   expect(workspace.overrides.tar).toBeUndefined()
   expect(workspace.overrides).toMatchObject({
     'cross-spawn': '7.1.2',
     '@earendil-works/pi-coding-agent>minimatch': '11.0.12',
+    '@earendil-works/pi-coding-agent>semver': '7.8.6',
     'exceljs>unzipper': '0.12.5',
     '@lexical/headless>happy-dom': '21.0.4',
+    'vitepress>vite': '6.4.6',
+    'app-builder-lib>semver': '7.8.6',
+    'electron-updater>semver': '7.8.6',
+    'es-toolkit': '1.54.0',
+    'http-cache-semantics': '4.3.0',
+    'tiny-async-pool>semver': '5.7.3',
+    '@electron/get@3.1.0>semver': '6.3.2',
+    hono: '4.13.28',
   })
   expect(workspace.overrides.fflate).toBeUndefined()
   expect(dependabot).not.toContain('dependency-name: "tar"')
@@ -35,6 +46,26 @@ it('keeps the archive parser and production overrides on patched releases', () =
   expect(lockfile).toContain('tar@8.1.8:')
   expect(lockfile).not.toContain('unzipper@0.10.14:')
   expect(lockfile).not.toContain('happy-dom@20.14.6:')
+  expect(lockfile).toContain('vite@8.2.6:')
+  expect(lockfile).toContain('vite@6.4.6:')
+  expect(lockfile).not.toContain('vite@8.2.4:')
+  expect(lockfile).not.toContain('vite@5.4.21:')
+  expect(lockfile).toContain('papaparse@5.7.1:')
+  expect(lockfile).not.toContain('papaparse@5.5.3:')
+  expect(lockfile).not.toContain('papaparse@5.7.0:')
+  expect(lockfile).toContain('es-toolkit@1.54.0:')
+  expect(lockfile).not.toContain('es-toolkit@1.49.0:')
+  expect(lockfile).toContain('http-cache-semantics@4.3.0:')
+  expect(lockfile).not.toContain('http-cache-semantics@4.2.0:')
+  expect(lockfile).toContain('hono@4.13.28:')
+  expect(lockfile).not.toContain('hono@4.13.16:')
+  expect(lockfile).toContain('semver@5.7.3:')
+  expect(lockfile).toContain('semver@6.3.2:')
+  expect(lockfile).toContain('semver@7.8.6:')
+  expect(lockfile).not.toContain('semver@5.7.2:')
+  expect(lockfile).not.toContain('semver@6.3.1:')
+  expect(lockfile).not.toContain('semver@7.7.4:')
+  expect(lockfile).not.toContain('semver@7.8.5:')
   for (const workflow of ['.github/workflows/ci-python.yml', '.github/workflows/build-exe-for-python-sdk.yml', '.gitlab-ci.yml']) {
     const content = readFileSync(resolve(root, workflow), 'utf8')
     expect(content).not.toContain('uv==0.11.23')
