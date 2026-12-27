@@ -1,0 +1,13 @@
+diff --git a/package.json b/package.json
+index 71402f483b53e366599ec00f509818c9b54aff74..96fa9a4722f897c8a391e0e183fad0655020e66e 100644
+--- a/package.json
++++ b/package.json
+@@ -36,7 +36,7 @@
+     "lib/types/**/*.d.ts"
+   ],
+   "dependencies": {
+-    "fflate": "0.8.2",
++    "fflate": "^0.8.4",
+     "fontkit": "2.0.4",
+     "koffi": "3.1.1",
+     "saxes": "6.0.0"

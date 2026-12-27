@@ -59,6 +59,10 @@ overrides:
   ws: '8.23.0'
   # selfsigned declares node-forge ^1; 1.4.4 is the first patched release.
   node-forge: '1.4.4'
+  # libreoffice-kit 0.1.5 declares fflate 0.8.2 exactly (unzipSync ZIP64 loop,
+  # GHSA-px8p-9vwx-vf98, fixed in 0.8.3). The patch above widens its manifest
+  # to ^0.8.4 so the install-layout gate can resolve this forced 0.8.4.
+  '@deepseek-ai/libreoffice-kit>fflate': '0.8.4'
   body-parser: '2.4.0'
   # Both direct parents (@modelcontextprotocol/node 2.1.2 and the SDK 1.32.2)
   # already admit the 2.x server transport; 1.19.17 is the last vulnerable 1.x.
@@ -155,6 +159,7 @@ minimumReleaseAgeExclude:
   - tar@8.1.8
 patchedDependencies:
   '@botiverse/oar@0.67.0': patches/@botiverse__oar@0.67.0.patch
+  '@deepseek-ai/libreoffice-kit@0.1.5': patches/@deepseek-ai__libreoffice-kit@0.1.5.patch
   '@earendil-works/pi-ai@1.3.0': patches/@earendil-works__pi-ai@1.3.0.patch
   '@electron/osx-sign@1.3.3': patches/@electron__osx-sign@1.3.3.patch
   '@fortune-sheet/core@1.0.4': patches/@fortune-sheet__core@1.0.4.patch

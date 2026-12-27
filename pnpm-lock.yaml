@@ -27,6 +27,7 @@ overrides:
   dompurify: 3.5.1
   ws: 8.23.0
   node-forge: 1.4.4
+  '@deepseek-ai/libreoffice-kit>fflate': 0.8.4
   body-parser: 2.4.0
   '@hono/node-server': 2.1.6
   '@deepseek-ai/cosmokit': link:vendor/cosmokit
@@ -34,6 +35,7 @@ overrides:
 
 patchedDependencies:
   '@botiverse/oar@0.67.0': 65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6
+  '@deepseek-ai/libreoffice-kit@0.1.5': be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed
   '@earendil-works/pi-ai@1.3.0': 4e1c90fd00aea42989664504668633033c1962e53c07860901edb4f72d843765
   '@electron/osx-sign@1.3.3': 280e7b2816caf01423097d24e79107a66afeb563a348630ce9928ae8499a5861
   '@fortune-sheet/core@1.0.4': 8791a230763dbf853fd65d627c68c31de37209992851377855e16cf08ea70532
@@ -909,7 +911,7 @@ importers:
         version: link:../../packages/workspace/workspace
       '@deepseek-ai/libreoffice-kit':
         specifier: ^0.1.5
-        version: 0.1.5
+        version: 0.1.5(patch_hash=be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed)
       koffi:
         specifier: 3.1.1
         version: 3.1.1
@@ -3397,7 +3399,7 @@ importers:
         version: link:../../typert/registry
       '@deepseek-ai/libreoffice-kit':
         specifier: ^0.1.5
-        version: 0.1.5
+        version: 0.1.5(patch_hash=be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed)
 
   packages/client/connection:
     dependencies:
@@ -8071,7 +8073,7 @@ importers:
         version: link:../../typert/protocol
       '@deepseek-ai/libreoffice-kit':
         specifier: ^0.1.5
-        version: 0.1.5
+        version: 0.1.5(patch_hash=be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed)
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -15423,7 +15425,7 @@ importers:
     dependencies:
       '@deepseek-ai/libreoffice-kit':
         specifier: ^0.1.5
-        version: 0.1.5
+        version: 0.1.5(patch_hash=be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed)
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -22576,9 +22578,6 @@ packages:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
     engines: {node: ^12.20 || >= 14.13}
 
-  fflate@0.8.2:
-    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
-
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
@@ -26109,9 +26108,9 @@ snapshots:
   '@deepseek-ai/libreoffice-kit-win32-x64@0.1.5':
     optional: true
 
-  '@deepseek-ai/libreoffice-kit@0.1.5':
+  '@deepseek-ai/libreoffice-kit@0.1.5(patch_hash=be19e31851f0ec6a84070917e38473697ffda02167d5354d58682143e1c6a5ed)':
     dependencies:
-      fflate: 0.8.2
+      fflate: 0.8.4
       fontkit: 2.0.4
       koffi: 3.1.1
       saxes: 6.0.0
@@ -29931,8 +29930,6 @@ snapshots:
     dependencies:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
-
-  fflate@0.8.2: {}
 
   fflate@0.8.4: {}
 

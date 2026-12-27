@@ -7,6 +7,7 @@ const root = resolve(import.meta.dirname, '..')
 
 interface WorkspaceSecurityConfig {
   overrides: Record<string, string>
+  patchedDependencies?: Record<string, string>
 }
 
 /** Production dependencies named by the 2026 audit must stay on their patched lines. */
@@ -39,10 +40,16 @@ it('keeps the archive parser and production overrides on patched releases', () =
     'tiny-async-pool>semver': '5.7.3',
     '@electron/get@3.1.0>semver': '6.3.2',
     hono: '4.13.28',
+    '@deepseek-ai/libreoffice-kit>fflate': '0.8.4',
   })
   expect(workspace.overrides.fflate).toBeUndefined()
+  expect(workspace.patchedDependencies).toMatchObject({
+    '@deepseek-ai/libreoffice-kit@0.1.5': 'patches/@deepseek-ai__libreoffice-kit@0.1.5.patch',
+  })
   expect(dependabot).not.toContain('dependency-name: "tar"')
   const lockfile = readFileSync(resolve(root, 'pnpm-lock.yaml'), 'utf8')
+  expect(lockfile).toContain('fflate@0.8.4:')
+  expect(lockfile).not.toContain('fflate@0.8.2:')
   expect(lockfile).toContain('tar@8.1.8:')
   expect(lockfile).not.toContain('unzipper@0.10.14:')
   expect(lockfile).not.toContain('happy-dom@20.14.6:')
