@@ -21,14 +21,14 @@ it('keeps the archive parser and production overrides on patched releases', () =
   }
   const dependabot = readFileSync(resolve(root, '.github/dependabot.yml'), 'utf8')
 
-  expect(rootManifest.devDependencies.tar).toBe('^8.1.8')
+  expect(rootManifest.devDependencies.tar).toBe('^8.2.3')
   expect(rootManifest.devDependencies.vite).toBe('8.2.6')
   expect(rootManifest.devDependencies.papaparse).toBe('5.7.1')
-  expect(generatorManifest.dependencies.tar).toBe('^8.1.8')
+  expect(generatorManifest.dependencies.tar).toBe('^8.2.3')
   expect(workspace.overrides.tar).toBeUndefined()
   expect(workspace.overrides).toMatchObject({
     'cross-spawn': '7.1.2',
-    '@earendil-works/pi-coding-agent>minimatch': '11.0.12',
+    '@earendil-works/pi-coding-agent>minimatch': '11.0.25',
     '@earendil-works/pi-coding-agent>semver': '7.8.6',
     'exceljs>unzipper': '0.12.5',
     '@lexical/headless>happy-dom': '21.0.4',
@@ -40,6 +40,7 @@ it('keeps the archive parser and production overrides on patched releases', () =
     'tiny-async-pool>semver': '5.7.3',
     '@electron/get@3.1.0>semver': '6.3.2',
     hono: '4.13.28',
+    'node-forge': '1.5.0',
     '@deepseek-ai/libreoffice-kit>fflate': '0.8.4',
   })
   expect(workspace.overrides.fflate).toBeUndefined()
@@ -50,7 +51,12 @@ it('keeps the archive parser and production overrides on patched releases', () =
   const lockfile = readFileSync(resolve(root, 'pnpm-lock.yaml'), 'utf8')
   expect(lockfile).toContain('fflate@0.8.4:')
   expect(lockfile).not.toContain('fflate@0.8.2:')
-  expect(lockfile).toContain('tar@8.1.8:')
+  expect(lockfile).toContain('tar@8.2.3:')
+  expect(lockfile).not.toContain('tar@8.1.8:')
+  expect(lockfile).toContain('minimatch@11.0.25:')
+  expect(lockfile).not.toContain('minimatch@11.0.12:')
+  expect(lockfile).toContain('node-forge@1.5.0:')
+  expect(lockfile).not.toContain('node-forge@1.4.4:')
   expect(lockfile).not.toContain('unzipper@0.10.14:')
   expect(lockfile).not.toContain('happy-dom@20.14.6:')
   expect(lockfile).toContain('vite@8.2.6:')
