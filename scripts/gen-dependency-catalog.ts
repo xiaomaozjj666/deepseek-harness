@@ -11,7 +11,9 @@ const ROOT = resolve(import.meta.dirname, '..')
 const PACKAGE = '@deepseek-ai/dsh'
 const ENTRY = `node_modules/${PACKAGE}`
 const REGISTRY = 'https://registry.npmjs.org/'
-const LOCK = 'scripts/dependency-catalog/package-lock.json'
+// Deliberately not `package-lock.json`: the dependency graph parses that name as
+// an install input and raises Dependabot alerts against this documentation record.
+const LOCK = 'scripts/dependency-catalog/resolution.lock.json'
 const METADATA = 'scripts/dependency-catalog/resolution.json'
 const OUT = 'docs/dependency-catalog.json'
 

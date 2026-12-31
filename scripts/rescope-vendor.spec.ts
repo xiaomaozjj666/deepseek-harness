@@ -15,7 +15,7 @@ function expectRoundTrip(file: string, text: string, scoped: string, lines: numb
 
 describe('rescope file selection', () => {
   it('preserves the recorded npm resolution', () => {
-    expect(isRescopeExcluded('scripts/dependency-catalog/package-lock.json')).toBe(true)
+    expect(isRescopeExcluded('scripts/dependency-catalog/resolution.lock.json')).toBe(true)
   })
 
   it.each([
