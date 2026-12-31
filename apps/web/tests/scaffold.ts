@@ -1600,8 +1600,10 @@ function normalizeAria(snapshot: string, workspaceCwd: string, age: boolean): st
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/g, '{{timestamp}}')
     .replace(/\d{4}年\d{1,2}月\d{1,2}日 \d{2}:\d{2}/g, '{{clock}}')
     .replace(/\d{1,2}月\d{1,2}日 \d{2}:\d{2}/g, '{{clock}}')
-    .replace(/(?<!\d)\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}(?!\d)/g, '{{clock}}')
-    .replace(/(?<![\d/])\d{1,2}\/\d{1,2} \d{1,2}:\d{2}(?!\d)/g, '{{clock}}')
+    // The message clock renders minutes only; a `HH:mm:ss` start stamp keeps
+    // its date for the seconds rule below.
+    .replace(/(?<!\d)\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}(?![\d:])/g, '{{clock}}')
+    .replace(/(?<![\d/])\d{1,2}\/\d{1,2} \d{1,2}:\d{2}(?![\d:])/g, '{{clock}}')
     .replace(/(?<!\d)\d{1,2}:\d{2}:\d{2}(?:\.\d+)?(?:\s*[AP]M)?(?!\d)/gi, '{{clock}}')
     .replace(/(?<!\d)\d{2}:\d{2}(?!\d)/g, '{{clock}}')
 }
