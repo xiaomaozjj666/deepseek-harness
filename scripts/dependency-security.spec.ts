@@ -19,12 +19,20 @@ it('keeps the archive parser and production overrides on patched releases', () =
   const generatorManifest = JSON.parse(readFileSync(resolve(root, 'apps/plugin-market-generator/package.json'), 'utf8')) as {
     dependencies: Record<string, string>
   }
+  // apps/cli and apps/web pin ws exactly; the workspace override cannot move an exact pin.
+  const pinnedWs = ['apps/cli', 'apps/web'].map((app) => {
+    const manifest = JSON.parse(readFileSync(resolve(root, app, 'package.json'), 'utf8')) as {
+      devDependencies: Record<string, string>
+    }
+    return manifest.devDependencies.ws
+  })
   const dependabot = readFileSync(resolve(root, '.github/dependabot.yml'), 'utf8')
 
   expect(rootManifest.devDependencies.tar).toBe('^8.2.3')
   expect(rootManifest.devDependencies.vite).toBe('8.2.6')
   expect(rootManifest.devDependencies.papaparse).toBe('5.7.1')
   expect(generatorManifest.dependencies.tar).toBe('^8.2.3')
+  expect(pinnedWs).toEqual(['8.23.4', '8.23.4'])
   expect(workspace.overrides.tar).toBeUndefined()
   expect(workspace.overrides).toMatchObject({
     'cross-spawn': '7.1.2',
