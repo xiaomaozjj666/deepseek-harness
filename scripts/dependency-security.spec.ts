@@ -41,6 +41,8 @@ it('keeps the archive parser and production overrides on patched releases', () =
     '@electron/get@3.1.0>semver': '6.3.2',
     hono: '4.13.28',
     'node-forge': '1.5.0',
+    ws: '8.23.4',
+    'js-yaml': '4.3.3',
     '@deepseek-ai/libreoffice-kit>fflate': '0.8.4',
   })
   expect(workspace.overrides.fflate).toBeUndefined()
@@ -57,6 +59,10 @@ it('keeps the archive parser and production overrides on patched releases', () =
   expect(lockfile).not.toContain('minimatch@11.0.12:')
   expect(lockfile).toContain('node-forge@1.5.0:')
   expect(lockfile).not.toContain('node-forge@1.4.4:')
+  expect(lockfile).toContain('ws@8.23.4:')
+  expect(lockfile).not.toContain('ws@8.23.0:')
+  expect(lockfile).toContain('js-yaml@4.3.3:')
+  expect(lockfile).not.toContain('js-yaml@4.3.2:')
   expect(lockfile).not.toContain('unzipper@0.10.14:')
   expect(lockfile).not.toContain('happy-dom@20.14.6:')
   expect(lockfile).toContain('vite@8.2.6:')
