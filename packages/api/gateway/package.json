@@ -64,7 +64,7 @@
     "@deepseek-ai/dsh-timeout": "workspace:*",
     "@deepseek-ai/dsh-typert-protocol": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "ws": "^8.21.3"
+    "ws": "^8.23.4"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
