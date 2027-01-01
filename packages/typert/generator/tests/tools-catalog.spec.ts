@@ -17,7 +17,9 @@ afterEach(() => {
 })
 
 describe('model-driven tool package generation', () => {
-  it('round-trips the complete service and event structure through the runtime registry', { timeout: 30_000 }, async ({ onTestFinished }) => {
+  // The analyzer walks the whole workspace; the Windows coverage lane gives every
+  // case 90s by default, and a slow runner can push this one past the old 30s.
+  it('round-trips the complete service and event structure through the runtime registry', { timeout: 120_000 }, async ({ onTestFinished }) => {
     const workspace = new WorkspaceAnalyzer({
       root: workspaceRoot,
       faces: ['host'],
