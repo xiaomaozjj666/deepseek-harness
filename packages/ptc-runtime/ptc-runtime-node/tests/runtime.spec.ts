@@ -2,6 +2,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, symlink } from 'node:fs/promises
 import { homedir } from 'node:os'
 import { createServer, type Socket } from 'node:net'
 import { delimiter, join } from 'node:path'
+import { setTimeout as sleepMs } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
 import Sandbox from '@deepseek-ai/dsh-sandbox-local'
 import { SandboxUnavailableError } from '@deepseek-ai/dsh-sandbox'
@@ -184,11 +185,22 @@ describe('Node program process', () => {
   it.each([{}, { timeoutMs: null }] as const)('cancels a live program and closes its managed process with %j', async (timing) => {
     const { run } = await setup()
     const entered = Promise.withResolvers<undefined>()
+    let enteredSeen = false
     const controller = new AbortController()
-    const active = run({ ...timing, program: 'void tools.enter({}); for (;;) {}', signal: controller.signal, bindings: bindings({ enter: async () => { entered.resolve(undefined); return null } }) })
-    await entered.promise
+    const active = run({ ...timing, program: 'void tools.enter({}); for (;;) {}', signal: controller.signal, bindings: bindings({ enter: async () => { enteredSeen = true; entered.resolve(undefined); return null } }) })
+    // A launch that fails settles before the binding runs; report that failure instead of
+    // waiting for an entry that never comes.
+    await Promise.race([
+      entered.promise,
+      active.then((result) => {
+        if (!enteredSeen) throw new Error(`program settled before entering: ${JSON.stringify(result.error)}`)
+        return result
+      }),
+    ])
     controller.abort('stop')
-    expect((await active).error).toEqual({ kind: 'abort', message: 'stop' })
+    const settled = await Promise.race([active, sleepMs(30_000).then(() => undefined)])
+    expect(settled, 'cancel did not settle within 30s of the abort').toBeDefined()
+    expect(settled?.error).toEqual({ kind: 'abort', message: 'stop' })
   })
 
   it('closes a still-running descendant before returning the program result', async () => {
